@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certificações - João Luís Dutra</title>
-    <link rel="icon" type="image/png" href="assets/teste-hero.png">
+    <link rel="icon" type="image/png" href="assets/icon-aba-navegador.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="styles.css?v=mobile-hero-spacing-20261115">
@@ -94,15 +94,14 @@
                 <h1 class="title">Formação Complementar</h1>
                 <p class="cert-page-description">Cursos, eventos e publicações que ampliam minha formação em tecnologia, design e experiência do usuário.</p>
             </div>
+            <section class="cert-skills-cloud-section" aria-labelledby="cert-skills-cloud-title" hidden>
+                <div class="cert-skills-cloud-heading">
+                    <h2 id="cert-skills-cloud-title" class="section-label">Skills</h2>
+                </div>
+                <div class="cert-skills-cloud" id="cert-skills-cloud" aria-label="Nuvem de skills"></div>
+                <button class="cert-skills-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" hidden>Ver mais</button>
+            </section>
         </header>
-
-        <section class="cert-skills-cloud-section" aria-labelledby="cert-skills-cloud-title" hidden>
-            <div class="cert-skills-cloud-heading">
-                <h2 id="cert-skills-cloud-title" class="section-label">Skills</h2>
-            </div>
-            <div class="cert-skills-cloud" id="cert-skills-cloud" aria-label="Nuvem de skills"></div>
-            <button class="cert-skills-toggle" type="button" aria-expanded="false" aria-controls="cert-skills-cloud" hidden>Ver todas as skills</button>
-        </section>
 
         <details class="category-group cert-dropdown cert-professional-dropdown">
             <summary><h2 class="category-title">Certificados Profissionais e Especializações <span class="category-count">2</span></h2><span class="cert-dropdown-icon" aria-hidden="true"></span></summary>
@@ -612,7 +611,7 @@
                         <li class="cert-logo-slide"><img src="assets/logo-ebac.png" alt="EBAC" loading="lazy"></li>
                     </ul>
                 </div>
-                <button class="cert-logo-arrow cert-logo-next" type="button" aria-label="Próximos logotipos">›</button>
+                <button class="cert-logo-arrow cert-logo-next" type="button" aria-label="Próximos logotipos" title="Avançar para o próximo grupo de logos">›</button>
             </div>
             <div class="cert-logo-dots" aria-label="Páginas de logotipos"></div>
         </section>

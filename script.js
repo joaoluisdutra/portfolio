@@ -367,7 +367,39 @@ function initializeCertificateSkillsCloud() {
     });
     dialog.addEventListener('close', () => activeSkillButton?.focus({ preventScroll: true }));
 
-    [...skills.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')).forEach(skill => {
+    const openSkillDetails = (skill, trigger) => {
+        activeSkillButton = trigger;
+        dialogTitle.textContent = skill.name;
+        dialogDefinition.textContent = definitions[skill.name] || 'Conhecimento desenvolvido ao longo da formação complementar.';
+        dialogSources.replaceChildren();
+        skill.sources.forEach(source => {
+            const item = document.createElement('li');
+            if (source.href) {
+                const link = document.createElement('a');
+                link.href = source.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = source.title;
+                item.append(link);
+            } else {
+                item.textContent = source.title;
+            }
+            dialogSources.append(item);
+        });
+        dialog.showModal();
+    };
+
+    const featuredSkillNames = ['5W1H', 'Avaliação Heurística', 'Wireframing', 'Figma'];
+    [...skills.values()].sort((a, b) => {
+        const aFeaturedIndex = featuredSkillNames.indexOf(a.name);
+        const bFeaturedIndex = featuredSkillNames.indexOf(b.name);
+        if (aFeaturedIndex !== -1 || bFeaturedIndex !== -1) {
+            if (aFeaturedIndex === -1) return 1;
+            if (bFeaturedIndex === -1) return -1;
+            return aFeaturedIndex - bFeaturedIndex;
+        }
+        return a.name.localeCompare(b.name, 'pt-BR');
+    }).forEach(skill => {
         const button = document.createElement('button');
         button.type = 'button';
         const frequencyClass = skill.sources.length >= 3
@@ -378,43 +410,46 @@ function initializeCertificateSkillsCloud() {
         button.className = `cert-skill-cloud-item${frequencyClass}`;
         button.textContent = skill.name;
         button.setAttribute('aria-haspopup', 'dialog');
-        button.addEventListener('click', () => {
-            activeSkillButton = button;
-            dialogTitle.textContent = skill.name;
-            dialogDefinition.textContent = definitions[skill.name] || 'Conhecimento desenvolvido ao longo da formação complementar.';
-            dialogSources.replaceChildren();
-            skill.sources.forEach(source => {
-                const item = document.createElement('li');
-                if (source.href) {
-                    const link = document.createElement('a');
-                    link.href = source.href;
-                    link.target = '_blank';
-                    link.rel = 'noopener noreferrer';
-                    link.textContent = source.title;
-                    item.append(link);
-                } else {
-                    item.textContent = source.title;
-                }
-                dialogSources.append(item);
-            });
-            dialog.showModal();
-        });
+        button.addEventListener('click', () => openSkillDetails(skill, button));
         cloud.append(button);
     });
 
     const skillButtons = [...cloud.querySelectorAll('.cert-skill-cloud-item')];
-    const initialSkillCount = 20;
+    const initialSkillCount = 4;
     skillButtons.forEach((button, index) => {
         button.hidden = index >= initialSkillCount;
     });
     toggle.hidden = skillButtons.length <= initialSkillCount;
+
+    const allSkillsDialog = document.createElement('dialog');
+    allSkillsDialog.className = 'cert-skill-dialog cert-all-skills-dialog';
+    allSkillsDialog.setAttribute('aria-labelledby', 'cert-all-skills-title');
+    allSkillsDialog.innerHTML = '<div class="cert-skill-dialog-content"><button class="cert-skill-dialog-close" type="button" aria-label="Fechar">×</button><p class="cert-skill-dialog-label">Formação complementar</p><h2 id="cert-all-skills-title">Todas as skills</h2><ul class="cert-all-skills-list"></ul></div>';
+    const allSkillsList = allSkillsDialog.querySelector('.cert-all-skills-list');
+    skillButtons.forEach(button => {
+        const item = document.createElement('li');
+        const skillButton = document.createElement('button');
+        const skill = skills.get(button.textContent);
+        skillButton.type = 'button';
+        skillButton.className = 'cert-all-skills-item';
+        skillButton.textContent = button.textContent;
+        skillButton.setAttribute('aria-haspopup', 'dialog');
+        skillButton.addEventListener('click', () => openSkillDetails(skill, skillButton));
+        item.append(skillButton);
+        allSkillsList.append(item);
+    });
+    document.body.append(allSkillsDialog);
+    allSkillsDialog.querySelector('.cert-skill-dialog-close').addEventListener('click', () => allSkillsDialog.close());
+    allSkillsDialog.addEventListener('click', event => {
+        if (event.target === allSkillsDialog) allSkillsDialog.close();
+    });
+    allSkillsDialog.addEventListener('close', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus({ preventScroll: true });
+    });
     toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.textContent = expanded ? 'Mostrar menos' : 'Ver todas as skills';
-        skillButtons.forEach((button, index) => {
-            button.hidden = !expanded && index >= initialSkillCount;
-        });
+        toggle.setAttribute('aria-expanded', 'true');
+        allSkillsDialog.showModal();
     });
 
     page.querySelectorAll('.cert-skills-column').forEach(column => column.remove());
