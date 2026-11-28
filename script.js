@@ -727,8 +727,44 @@ if (markerSi && siPopup) {
 /* fim de resumo da formação acadêmica */
 
 /* início de filtros do catálogo de projetos */
-const projectFilters = document.querySelector('.projects-page .project-filters');
-if (projectFilters) {
+(() => {
+    const initializeProjectCardVideos = () => {
+        const videos = document.querySelectorAll('.projects-page video[data-video-src]');
+        if (!videos.length) return;
+
+        const startVideo = video => {
+            if (!video.src) {
+                video.src = video.dataset.videoSrc;
+                video.load();
+            }
+            video.play().catch(() => {});
+        };
+
+        if (!('IntersectionObserver' in window)) {
+            videos.forEach(startVideo);
+            return;
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) startVideo(entry.target);
+                else entry.target.pause();
+            });
+        }, { rootMargin: '100px 0px', threshold: 0.1 });
+
+        videos.forEach(video => observer.observe(video));
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeProjectCardVideos, { once: true });
+    } else {
+        initializeProjectCardVideos();
+    }
+})();
+
+const initializeProjectFilters = () => {
+    const projectFilters = document.querySelector('.projects-page .project-filters');
+    if (projectFilters) {
     const filterToggle = document.querySelector('.project-filter-toggle');
     const setFiltersOpen = (open, restoreFocus = false) => {
         projectFilters.hidden = !open;
@@ -817,7 +853,60 @@ if (projectFilters) {
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !sortOptions.hidden) setSortOpen(false, true);
     });
-    applyOrder();
+
+    const viewControl = document.querySelector('.project-view-control');
+    const viewToggle = viewControl.querySelector('.project-view-toggle');
+    const viewOptions = viewControl.querySelector('.project-filters');
+    const viewButtons = Array.from(viewOptions.querySelectorAll('[data-columns]'));
+    const viewStorageKey = 'portfolio-project-grid-columns';
+    let selectedColumns = 2;
+    try {
+        const savedColumns = Number(localStorage.getItem(viewStorageKey));
+        if ([1, 2, 3].includes(savedColumns)) selectedColumns = savedColumns;
+    } catch (_) { /* The grid still works when storage is unavailable. */ }
+
+    const setViewOpen = (open, restoreFocus = false) => {
+        viewOptions.hidden = !open;
+        viewToggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+            setFiltersOpen(false);
+            setSortOpen(false);
+        }
+        if (restoreFocus) viewToggle.focus();
+    };
+    const applyView = () => {
+        gallery.style.setProperty('--project-columns', String(selectedColumns));
+        viewButtons.forEach(button => {
+            button.setAttribute('aria-pressed', String(Number(button.dataset.columns) === selectedColumns));
+        });
+        try {
+            localStorage.setItem(viewStorageKey, String(selectedColumns));
+        } catch (_) { /* Saving the preference is optional. */ }
+    };
+
+    viewControl.hidden = false;
+    viewToggle.addEventListener('click', () => setViewOpen(viewOptions.hidden));
+    viewButtons.forEach(button => button.addEventListener('click', () => {
+        selectedColumns = Number(button.dataset.columns);
+        applyView();
+        setViewOpen(false, true);
+    }));
+    document.addEventListener('click', event => {
+        if (!viewControl.contains(event.target)) setViewOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !viewOptions.hidden) setViewOpen(false, true);
+    });
+
+        applyOrder();
+        applyView();
+    }
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeProjectFilters, { once: true });
+} else {
+    initializeProjectFilters();
 }
 /* fim de filtros do catálogo de projetos */
 

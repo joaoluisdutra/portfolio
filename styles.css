@@ -3781,9 +3781,10 @@ body .site-button[hidden] { display: none !important; }
     color: #555;
 }
 .projects-page .project-filter-status:empty { display: none; }
-.projects-page .project-sort-control { position: relative; }
+.projects-page .project-sort-control,
+.projects-page .project-view-control { position: relative; }
 .projects-page .project-sort-control[hidden] { display: none; }
-.projects-page .project-sort-control .project-filters { width: min(260px, calc(100vw - 48px)); left: auto; right: 0; }
+.projects-page :is(.project-sort-control, .project-view-control) .project-filters { width: min(260px, calc(100vw - 48px)); left: auto; right: 0; }
 .projects-page .project-filter-toggle {
     display: inline-flex;
     align-items: center;
@@ -3807,7 +3808,7 @@ body .site-button[hidden] { display: none !important; }
 :is(.projects-page, .certificates-page, .education-page, .case-page) .contact-footer .footer-number { overflow-wrap: anywhere; }
 .projects-page .projects-page-container { max-width: 1440px; }
 .projects-page .project-gallery .gallery-track {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--project-columns, 2), minmax(0, 1fr));
     gap: 32px 20px;
     align-items: start;
     padding: 0;
@@ -3904,6 +3905,15 @@ body .site-button[hidden] { display: none !important; }
     -webkit-line-clamp: 2;
     line-clamp: 2;
 }
+.projects-page .project-details > div:nth-child(3) { box-sizing: border-box; min-height: 60px; }
+.projects-page .project-card-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 8px;
+    object-fit: cover;
+    background: #e9e9e3;
+}
 .projects-page .project-open {
     display: flex;
     justify-content: space-between;
@@ -3917,10 +3927,10 @@ body .site-button[hidden] { display: none !important; }
 .projects-page .project-card:hover .project-open,
 .projects-page .project-card:focus-visible .project-open { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1150px) {
-    .projects-page .project-gallery .gallery-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .projects-page .project-gallery .gallery-track { grid-template-columns: repeat(min(var(--project-columns, 2), 2), minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-    .projects-page .project-gallery .gallery-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .projects-page .project-gallery .gallery-track { grid-template-columns: repeat(min(var(--project-columns, 2), 2), minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
     .projects-page .projects-page-header { grid-template-columns: 1fr; gap: 12px; }
@@ -3938,7 +3948,7 @@ body .site-button[hidden] { display: none !important; }
         white-space: nowrap;
         border: 0;
     }
-    .projects-page .project-gallery .gallery-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+    .projects-page .project-gallery .gallery-track { grid-template-columns: repeat(min(var(--project-columns, 2), 2), minmax(0, 1fr)); gap: 32px 16px; }
 }
 @media (max-width: 420px) {
     .projects-page .project-gallery .gallery-track { grid-template-columns: 1fr; }
@@ -6394,7 +6404,7 @@ html:has(body:not(.home-page)) {
 
 @media (min-width: 1151px) and (max-width: 1440px) {
     .projects-page .project-gallery .gallery-track {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--project-columns, 2), minmax(0, 1fr));
     }
 }
 

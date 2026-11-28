@@ -8,8 +8,8 @@
     <link rel="icon" type="image/png" href="assets/icon-aba-navegador.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=mobile-hero-spacing-20261115">
-    <script src="script.js?v=projects-mobile-hierarchy-20261114"></script>
+    <link rel="stylesheet" href="styles.css?v=project-grid-view-20261128">
+    <script src="script.js?v=project-grid-view-20261128"></script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Portfólio Digital | João Luís Dutra">
     <meta property="og:title" content="Projetos - João Luís Dutra">
@@ -105,6 +105,14 @@
                     <button class="project-filter" type="button" data-order="asc" aria-pressed="false" aria-controls="projects-grid">Número crescente</button>
                 </div>
             </div>
+            <div class="project-view-control" hidden>
+                <button class="project-view-toggle project-filter-toggle site-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="project-view-options"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><span>Visualização</span></button>
+                <div id="project-view-options" class="project-filters" role="group" aria-label="Projetos por linha" hidden>
+                    <button class="project-filter" type="button" data-columns="1" aria-pressed="false" aria-controls="projects-grid">1 por linha</button>
+                    <button class="project-filter" type="button" data-columns="2" aria-pressed="true" aria-controls="projects-grid">2 por linha</button>
+                    <button class="project-filter" type="button" data-columns="3" aria-pressed="false" aria-controls="projects-grid">3 por linha</button>
+                </div>
+            </div>
             <p class="project-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
         <section class="project-gallery" aria-label="Projetos">
@@ -117,6 +125,7 @@
                         <div><dt>Ano</dt><dd>2026</dd></div>
                         <div><dt>Projeto</dt><dd>Jogo educativo de digitação com identidade visual própria e aplicação web.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/project-placeholder.svg" data-video-src="assets/demonstracao-digita-comigo.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -128,6 +137,7 @@
                         <div><dt>Ano</dt><dd>2026</dd></div>
                         <div><dt>Projeto</dt><dd>Interface de um aplicativo para acompanhar produtos e listas de desejos.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/014.png" data-video-src="assets/video-projeto-dropit.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -139,6 +149,7 @@
                         <div><dt>Ano</dt><dd>2026</dd></div>
                         <div><dt>Projeto</dt><dd>Interface de um aplicativo voltado à alimentação infantil.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/013.png" data-video-src="assets/video-projeto-tinybites.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -150,6 +161,7 @@
                         <div><dt>Ano</dt><dd>2025</dd></div>
                         <div><dt>Projeto</dt><dd>Projeto de experiência do usuário para o aplicativo Petly.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/012.png" data-video-src="assets/video-projeto-petly.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -161,6 +173,7 @@
                         <div><dt>Ano</dt><dd>2026</dd></div>
                         <div><dt>Projeto</dt><dd>Website interativo desenvolvido em curso da Awwwards Academy.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/011.png" data-video-src="assets/video-projeto-yannick.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -172,6 +185,7 @@
                         <div><dt>Ano</dt><dd>2026</dd></div>
                         <div><dt>Projeto</dt><dd>Arquivo digital dedicado ao Booker Prize.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/010.png" data-video-src="assets/video_projeto_dev_alura_google.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -183,6 +197,7 @@
                         <div><dt>Ano</dt><dd>2025</dd></div>
                         <div><dt>Projeto</dt><dd>Recriação da interface do Spotify em uma imersão de Front-end.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/009.png" data-video-src="assets/video_projeto_imersao_front-end-alura.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -194,6 +209,7 @@
                         <div><dt>Ano</dt><dd>2025</dd></div>
                         <div><dt>Projeto</dt><dd>Landing page com slider para uma proposta fictícia da Adidas.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/008.png" data-video-src="assets/video-projeto-slider-adidas.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -205,6 +221,7 @@
                         <div><dt>Ano</dt><dd>2025</dd></div>
                         <div><dt>Projeto</dt><dd>Apresentação do aplicativo Ampara em formato de pitch deck.</dd></div>
                     </dl>
+                    <img class="project-card-thumb" src="assets/thumbs/007.png" alt="Prévia do projeto" loading="lazy">
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -216,6 +233,7 @@
                         <div><dt>Ano</dt><dd>2024</dd></div>
                         <div><dt>Projeto</dt><dd>Página de produto com foco na apresentação visual.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/006.png" data-video-src="assets/video-projeto-product-page.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -227,6 +245,7 @@
                         <div><dt>Ano</dt><dd>2025</dd></div>
                         <div><dt>Projeto</dt><dd>Projeto editorial de um relatório anual.</dd></div>
                     </dl>
+                    <img class="project-card-thumb" src="assets/thumbs/005.png" alt="Prévia do projeto" loading="lazy">
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -238,6 +257,7 @@
                         <div><dt>Ano</dt><dd>2025</dd></div>
                         <div><dt>Projeto</dt><dd>Landing page para a marca FerdiCakes.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/004.png" data-video-src="assets/video_projeto_ferdicakes.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -249,6 +269,7 @@
                         <div><dt>Ano</dt><dd>2024</dd></div>
                         <div><dt>Projeto</dt><dd>Página de homenagem com layout responsivo.</dd></div>
                     </dl>
+                    <video class="project-card-thumb" muted loop playsinline preload="none" poster="assets/thumbs/003.png" data-video-src="assets/video-projeto-tribute-page.mp4" aria-hidden="true"></video>
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -260,6 +281,7 @@
                         <div><dt>Ano</dt><dd>2023</dd></div>
                         <div><dt>Projeto</dt><dd>Conjunto de peças gráficas para redes sociais.</dd></div>
                     </dl>
+                    <img class="project-card-thumb" src="assets/thumbs/002.png" alt="Prévia do projeto" loading="lazy">
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
 
@@ -271,6 +293,7 @@
                         <div><dt>Ano</dt><dd>2022</dd></div>
                         <div><dt>Projeto</dt><dd>Conjunto de peças gráficas para redes sociais.</dd></div>
                     </dl>
+                    <img class="project-card-thumb" src="assets/thumbs/001.png" alt="Prévia do projeto" loading="lazy">
                     <span class="project-open">Ver projeto <span aria-hidden="true"></span></span>
                 </a>
             </div>
