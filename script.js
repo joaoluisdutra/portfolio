@@ -456,8 +456,103 @@ function initializeCertificateSkillsCloud() {
     section.hidden = false;
 }
 
+function initializeCertificatePopover() {
+    const page = document.querySelector('.certificates-page');
+    const rail = page?.querySelector('.cert-list-rail');
+    if (!page || !rail) return;
+
+    const popover = document.createElement('aside');
+    popover.className = 'cert-hover-popover';
+    popover.setAttribute('aria-live', 'polite');
+    popover.hidden = true;
+    document.body.append(popover);
+
+    let closeTimer;
+    let activeRow = null;
+
+    const close = () => {
+        popover.hidden = true;
+        activeRow?.removeAttribute('aria-describedby');
+        activeRow = null;
+    };
+    const scheduleClose = () => {
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => {
+            if (!popover.matches(':hover') && !popover.contains(document.activeElement) && !activeRow?.matches(':hover, :focus-within')) close();
+        }, 120);
+    };
+    const show = row => {
+        window.clearTimeout(closeTimer);
+        const title = row.querySelector(':scope > .col:first-child strong')?.textContent.trim();
+        const institution = row.querySelector(':scope > .col:nth-child(2) img')?.alt?.trim();
+        const description = row.querySelector(':scope > .col:nth-child(4) .cert-description')?.cloneNode(true);
+        const certificate = row.querySelector(':scope > .col:nth-child(3) .cert-link');
+        if (!title) return;
+
+        if (activeRow && activeRow !== row) activeRow.removeAttribute('aria-describedby');
+        activeRow = row;
+        popover.replaceChildren();
+        if (institution) {
+            const label = document.createElement('p');
+            label.className = 'cert-hover-institution';
+            label.textContent = institution;
+            popover.append(label);
+        }
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        popover.append(heading);
+        if (description) {
+            description.className = 'cert-hover-description';
+            popover.append(description);
+        }
+        if (certificate) {
+            const link = document.createElement('a');
+            link.className = 'cert-hover-link';
+            link.href = certificate.href;
+            link.target = certificate.target || '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Acessar certificado';
+            popover.append(link);
+        }
+
+        popover.hidden = false;
+        popover.id = 'cert-hover-popover';
+        row.setAttribute('aria-describedby', popover.id);
+        const bounds = row.getBoundingClientRect();
+        const width = Math.min(320, window.innerWidth - 32);
+        const railBounds = rail.getBoundingClientRect();
+        const leftOfList = railBounds.left - width - 18;
+        const rightOfList = railBounds.right + 18;
+        const left = leftOfList >= 16
+            ? leftOfList
+            : rightOfList + width <= window.innerWidth - 16
+                ? rightOfList
+                : 16;
+        const popoverHeight = popover.getBoundingClientRect().height;
+        const top = Math.max(16, Math.min(bounds.top + 8, window.innerHeight - popoverHeight - 16));
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+    };
+
+    rail.querySelectorAll('.certificate-row:not(.header)').forEach(row => {
+        row.addEventListener('pointerenter', () => show(row));
+        row.addEventListener('pointerleave', scheduleClose);
+        row.addEventListener('focusin', () => show(row));
+        row.addEventListener('focusout', scheduleClose);
+    });
+    popover.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
+    popover.addEventListener('pointerleave', scheduleClose);
+    popover.addEventListener('focusout', scheduleClose);
+    rail.addEventListener('scroll', () => {
+        if (activeRow && !activeRow.matches(':hover, :focus-within')) close();
+        else if (activeRow) show(activeRow);
+    }, { passive: true });
+    window.addEventListener('resize', () => activeRow && show(activeRow), { passive: true });
+}
+
 function initializePortfolio() {
 initializeCertificateSkillsCloud();
+initializeCertificatePopover();
 document.querySelectorAll('.education-page .phase-card').forEach((phase, index) => {
     const summary = phase.querySelector(':scope > .phase-header');
     const panel = phase.querySelector(':scope > .subjects-list');
@@ -1224,80 +1319,46 @@ if (document.readyState === 'loading') {
 function initializeCertificateLogoCarousel() {
     const section = document.querySelector('.certificates-page .cert-institutions');
     const viewport = section?.querySelector('.cert-logo-viewport');
-    const slides = [...(section?.querySelectorAll('.cert-logo-slide') || [])];
-    const dotsContainer = section?.querySelector('.cert-logo-dots');
-    const previous = section?.querySelector('.cert-logo-prev');
-    const next = section?.querySelector('.cert-logo-next');
-    if (!section || !viewport || !slides.length || !dotsContainer || !previous || !next) return;
+    const track = section?.querySelector('.cert-logo-track');
+    if (!section || !viewport || !track || track.dataset.loopReady === 'true') return;
 
-    let dots = [];
-    let slideWidth = 0;
-    let pageOffsets = [0];
-    let activePage = 0;
-
-    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scrollToOffset = offset => {
-        const target = Math.max(0, Math.min(maxScroll(), offset));
-        viewport.scrollTo({
-            left: target,
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-        });
-    };
-    const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    const renderDots = () => dots.forEach((dot, index) => {
-        if (index === activePage) dot.setAttribute('aria-current', 'true');
-        else dot.removeAttribute('aria-current');
-    });
-
-    const updateState = () => {
-        activePage = pageOffsets.reduce((nearest, offset, index) =>
-            Math.abs(offset - viewport.scrollLeft) < Math.abs(pageOffsets[nearest] - viewport.scrollLeft) ? index : nearest, 0);
-        renderDots();
-    };
-
-    const buildDots = () => {
-        slideWidth = slides[0].getBoundingClientRect().width;
-        const end = maxScroll();
-        const step = slideWidth * 2;
-        pageOffsets = [0];
-        if (step > 0) {
-            for (let offset = step; offset < end - 1; offset += step) pageOffsets.push(offset);
-            if (end > pageOffsets[pageOffsets.length - 1] + 1) pageOffsets.push(end);
-            else pageOffsets[pageOffsets.length - 1] = end;
+    const slides = [...track.querySelectorAll('.cert-logo-slide')];
+    if (slides.length < 2) return;
+    const duplicates = slides.map(slide => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        const image = clone.querySelector('img');
+        if (image) {
+            image.alt = '';
+            image.removeAttribute('loading');
         }
-        if (dots.length !== pageOffsets.length) {
-            dotsContainer.replaceChildren();
-            dots = Array.from({ length: pageOffsets.length }, (_, index) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.setAttribute('aria-label', `Mostrar grupo ${index + 1} de logotipos`);
-                dot.addEventListener('click', () => {
-                    activePage = index;
-                    scrollToOffset(pageOffsets[index]);
-                    renderDots();
-                });
-                dotsContainer.append(dot);
-                return dot;
-            });
-        }
-        updateState();
-    };
+        return clone;
+    });
+    track.append(...duplicates);
+    track.dataset.loopReady = 'true';
 
-    previous.addEventListener('click', () => {
-        activePage = (activePage - 1 + dots.length) % dots.length;
-        scrollToOffset(pageOffsets[activePage]);
-        renderDots();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const setMarqueeDistance = () => {
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const distance = slides.reduce((total, slide) => total + slide.getBoundingClientRect().width, 0) + gap * slides.length;
+        track.style.setProperty('--logo-marquee-shift', `${-distance}px`);
+        track.style.animationDuration = `${Math.max(18, distance / 28)}s`;
+    };
+    setMarqueeDistance();
+    if ('ResizeObserver' in window) new ResizeObserver(setMarqueeDistance).observe(viewport);
+    else window.addEventListener('resize', setMarqueeDistance, { passive: true });
+
+    if (reduceMotion.matches) return;
+    const pause = () => { track.style.animationPlayState = 'paused'; };
+    const play = () => { track.style.animationPlayState = 'running'; };
+    section.addEventListener('pointerenter', pause);
+    section.addEventListener('pointerleave', play);
+    section.addEventListener('focusin', pause);
+    section.addEventListener('focusout', play);
+    document.addEventListener('visibilitychange', () => {
+        track.style.animationPlayState = document.hidden ? 'paused' : 'running';
     });
-    next.addEventListener('click', () => {
-        activePage = (activePage + 1) % dots.length;
-        scrollToOffset(pageOffsets[activePage]);
-        renderDots();
-    });
-    viewport.addEventListener('scroll', updateState, { passive: true });
-    window.addEventListener('resize', buildDots, { passive: true });
-    buildDots();
 }
-
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeCertificateLogoCarousel, { once: true });
 } else {
