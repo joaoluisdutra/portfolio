@@ -9004,3 +9004,80 @@ body.education-page {
     border-radius: 0 !important;
     background: transparent !important;
 }
+
+/* Shared editorial navigation used across every page in the portfolio. */
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar {
+    width: min(520px, 100vw) !important;
+    max-width: 92vw !important;
+    padding: clamp(88px, 14dvh, 120px) clamp(28px, 5vw, 56px) 56px !important;
+    border: 0 !important;
+    background: #f7f7f3 !important;
+    box-shadow: none !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav .section-label {
+    margin: 0 0 22px !important;
+    color: #70706b !important;
+    font-size: .65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-heading {
+    margin: 0 0 32px !important;
+    font-size: clamp(2.5rem, 6vw, 3.2rem) !important;
+    font-weight: 600 !important;
+    line-height: .98 !important;
+    letter-spacing: -.075em !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav ul {
+    display: grid !important;
+    gap: 8px !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav li,
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav li:last-child {
+    margin: 0 !important;
+    border: 0 !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav a {
+    grid-template-columns: 38px minmax(0, 1fr) 24px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-inline: -12px !important;
+    padding: 15px 12px !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: clamp(1.45rem, 4vw, 1.75rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: -.055em !important;
+    transition: color 180ms ease, transform 180ms ease !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-number {
+    color: #10100e !important;
+    font-size: .68rem !important;
+    opacity: .9 !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-number::before { content: "["; }
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-number::after { content: "]"; }
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav small {
+    display: block !important;
+    margin-top: 6px !important;
+    font-size: .68rem !important;
+    line-height: 1.5 !important;
+    opacity: .62 !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav li:nth-child(1) a:hover { color: #4a90e2 !important; }
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav li:nth-child(2) a:hover { color: #b0d411 !important; }
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav li:nth-child(3) a:hover { color: #ff2d55 !important; }
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav a:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: 2px !important;
+}
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar-nav a:hover .sidebar-arrow { transform: translate(3px, -3px); }
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar .close-menu,
+body:is(.home-page, .projects-page, .certificates-page, .education-page, .case-page) .sidebar .menu-home {
+    width: 40px !important;
+    height: 40px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
