@@ -858,7 +858,7 @@ const initializeProjectFilters = () => {
     const viewToggle = viewControl.querySelector('.project-view-toggle');
     const viewOptions = viewControl.querySelector('.project-filters');
     const viewButtons = Array.from(viewOptions.querySelectorAll('[data-columns]'));
-    const viewStorageKey = 'portfolio-project-grid-columns';
+    const viewStorageKey = 'portfolio-project-grid-columns-v2';
     let selectedColumns = 2;
     try {
         const savedColumns = Number(localStorage.getItem(viewStorageKey));
@@ -898,8 +898,33 @@ const initializeProjectFilters = () => {
         if (event.key === 'Escape' && !viewOptions.hidden) setViewOpen(false, true);
     });
 
+    const previewControl = document.querySelector('.project-preview-control');
+    const previewCheckbox = previewControl.querySelector('.project-preview-checkbox');
+    const previewStorageKey = 'portfolio-project-previews-visible';
+    let showPreviews = true;
+    try {
+        const savedPreviewPreference = localStorage.getItem(previewStorageKey);
+        if (savedPreviewPreference === 'false') showPreviews = false;
+    } catch (_) { /* Previews remain enabled when storage is unavailable. */ }
+
+    const applyPreviewPreference = () => {
+        previewCheckbox.checked = showPreviews;
+        gallery.classList.toggle('previews-hidden', !showPreviews);
+        if (!showPreviews) gallery.querySelectorAll('video.project-card-thumb').forEach(video => video.pause());
+        try {
+            localStorage.setItem(previewStorageKey, String(showPreviews));
+        } catch (_) { /* Saving the preference is optional. */ }
+    };
+
+    previewControl.hidden = false;
+    previewCheckbox.addEventListener('change', () => {
+        showPreviews = previewCheckbox.checked;
+        applyPreviewPreference();
+    });
+
         applyOrder();
         applyView();
+        applyPreviewPreference();
     }
 };
 
