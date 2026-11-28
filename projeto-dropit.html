@@ -6,8 +6,8 @@
 <title>Dropit — Projeto 014 | João Luís Dutra</title>
     <link rel="icon" type="image/png" href="assets/icon-aba-navegador.png">
 <meta name="description" content="Conceito de aplicativo para reunir listas de desejos e acompanhar preços, desenvolvido na especialização de design de interfaces e experiência do usuário da CalArts. Estruturei os fluxos, os mapas de conteúdo e a interface no Figma.">
-<link rel="stylesheet" href="styles.css?v=global-menu-index-20261128-1">
-<script src="script.js?v=case-editorial-navigation-20261114" defer></script>
+    <link rel="stylesheet" href="styles.css?v=case-info-panel-20261128-50">
+    <script src="script.js?v=case-info-panel-20261128-r13" defer></script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Portfólio Digital | João Luís Dutra">
     <meta property="og:title" content="Dropit — Projeto 014 | João Luís Dutra">
@@ -25,8 +25,7 @@
         <a href="index.html" class="menu-home nav-icon" aria-label="Ir para o início" title="Início">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="m3 10 9-7 9 7"></path>
-                <path d="M5 9v12h14V9"></path>
+                <path d="M3 10 12 3l9 7v11H3z"></path><path d="M9 21v-6h6v6"></path>
             </svg>
         </a>
         <button class="close-menu nav-icon" aria-label="Fechar menu">
@@ -37,7 +36,7 @@
             </svg>
         </button>
         <nav class="sidebar-nav">
-            <h2 class="section-label">Index</h2>
+            <h2 class="section-label">MAPA DO SITE</h2>
             <p class="sidebar-heading">Explore<br>o portfólio.</p>
             <ul>
                 <li><a href="certificacoes.html"><span class="sidebar-number" aria-hidden="true">02</span><span>Certificados<small>Cursos e especializações</small></span><span class="sidebar-arrow" aria-hidden="true">&#8599;&#65038;</span></a></li>
@@ -78,22 +77,9 @@
     </nav>
 
 <main class="case-container">
-    <nav class="breadcrumb" aria-label="Caminho de navegação">
-        <ol>
-            <li>
-                <a href="index.html">Início</a>
-            </li>
-            <li>
-                <span class="breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <a href="projetos.html">Projetos</a>
-            </li>
-            <li>
-                <span class="breadcrumb-separator" aria-hidden="true">&gt;</span>
-                <span aria-current="page">Dropit</span>
-            </li>
-        </ol>
-    </nav>
-    <div class="case-explorer">
+<div class="case-explorer">
+        
+        <div class="case-scroll">
         <div class="case-project-card">
             <header class="case-header">
                 <p class="case-eyebrow">Projeto 014</p>
@@ -132,26 +118,24 @@
                     </a>
                 </div>
             </header>
-            <aside class="case-index">
+            
+        </div>
+<aside class="case-index">
                 <p class="case-index-label">Mapa do projeto</p>
                 <nav class="case-tabs" aria-label="Seções do projeto">
                     <a class="case-tab" id="case-tab-0" href="#case-panel-0">
-                        <span class="case-tab-number" aria-hidden="true">01</span>
                         <span class="case-tab-label">Visão geral</span>
                         <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
                     </a>
                     <a class="case-tab" id="case-tab-1" href="#case-panel-1">
-                        <span class="case-tab-number" aria-hidden="true">02</span>
                         <span class="case-tab-label">Contexto e escopo</span>
                         <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
                     </a>
                     <a class="case-tab" id="case-tab-2" href="#case-panel-2">
-                        <span class="case-tab-number" aria-hidden="true">03</span>
                         <span class="case-tab-label">Decisões e processo</span>
                         <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
                     </a>
                     <a class="case-tab" id="case-tab-3" href="#case-panel-3">
-                        <span class="case-tab-number" aria-hidden="true">04</span>
                         <span class="case-tab-label">Entrega</span>
                         <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
                     </a>
@@ -159,14 +143,14 @@
                 <div class="case-mobile-navigation" hidden>
                     <label for="case-section-select">Seção do projeto</label>
                     <select id="case-section-select" aria-controls="case-panels">
-                        <option value="0">01 / 04 — Visão geral</option>
-                        <option value="1">02 / 04 — Contexto e escopo</option>
-                        <option value="2">03 / 04 — Decisões e processo</option>
-                        <option value="3">04 / 04 — Entrega</option>
+                        <option value="0">Visão geral</option>
+                        <option value="1">Contexto e escopo</option>
+                        <option value="2">Decisões e processo</option>
+                        <option value="3">Entrega</option>
                     </select>
                 </div>
-            </aside>
-        </div>
+            <div class="case-progress" role="progressbar" aria-label="Progresso no projeto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="case-progress-fill"></span></div></aside>
+        
         <div class="case-content">
             <div class="case-panels" id="case-panels">
                 <section class="case-panel" id="case-panel-0" aria-labelledby="case-heading-0">
@@ -192,7 +176,9 @@
                 <section class="case-panel" id="case-panel-1" aria-labelledby="case-heading-1">
                     <p class="case-panel-step" aria-hidden="true">02 / 04</p>
                     <h2 id="case-heading-1">Contexto e escopo</h2>
+                    
                     <p>O ponto de partida foi a rotina de pesquisar produtos em múltiplos e-commerces e acompanhar descontos manualmente.</p>
+
                     <h3>Meu papel e escopo</h3>
                     <p>Minha atuação foi projetar os fluxos e a interface no Figma. A coleta de preços e as notificações pertencem ao conceito do produto; a entrega apresentada é um protótipo.</p>
                     <h3>Objetivos e requisitos</h3>
@@ -308,18 +294,22 @@
                 <section class="case-panel" id="case-panel-3" aria-labelledby="case-heading-3">
                     <p class="case-panel-step" aria-hidden="true">04 / 04</p>
                     <h2 id="case-heading-3">Entrega</h2>
+                    
                     <h3>Entrega e aprendizados</h3>
                     <p>O trabalho resultou em uma interface no Figma, um content map e um interaction map. O processo aprofundou a relação entre arquitetura de informação, fluxo de cadastro e apresentação de dados.</p>
+
                 </section>
             </div>
         </div>
-    </div>
-    <nav class="case-pagination" aria-label="Navegação entre projetos">
+        <nav class="case-pagination" aria-label="Navegação entre projetos">
         <a href="projetos.html">Todos os projetos</a>
         <a href="projeto-tiny-bites.html">Próximo projeto <span class="case-next-arrow" aria-hidden="true">
         </span>
     </a>
 </nav>
+        </div>
+    
+        </div>
 </main>
     <footer class="contact-footer">
         <div class="footer-container">

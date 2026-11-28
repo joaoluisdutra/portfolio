@@ -1094,16 +1094,155 @@ if (skillIcons.length > 0) {
     if (!menu) return;
     const tabs = [...menu.querySelectorAll('.case-tab')];
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+    const scrollArea = document.querySelector('.case-scroll');
     const mobile = window.matchMedia('(max-width: 1024px)');
     const sectionSelect = document.getElementById('case-section-select');
     const pagination = document.querySelector('.case-pagination');
+    const caseIndex = menu.closest('.case-index');
+    const caseHeader = document.querySelector('.case-header');
+    const caseContent = document.querySelector('.case-content');
+    const caseFacts = caseHeader?.querySelector('.case-header-facts');
+    const caseSummary = caseHeader?.querySelector('.case-summary');
+    const projectActions = caseHeader?.querySelector('.case-header-actions');
+    const summaryPreview = caseSummary?.cloneNode(true);
+    const headerFactsPreview = caseFacts?.cloneNode(true);
+    if (summaryPreview) {
+        summaryPreview.classList.add('case-summary-preview');
+        caseSummary.after(summaryPreview);
+    }
+    if (headerFactsPreview) {
+        headerFactsPreview.classList.add('case-header-facts-preview');
+        const categoryRow = headerFactsPreview.querySelector('.project-categories-row');
+        if (categoryRow) categoryRow.classList.add('case-header-facts-preview-categories');
+        headerFactsPreview.replaceChildren(...[categoryRow].filter(Boolean));
+        caseFacts.before(headerFactsPreview);
+    }
+    const showcase = document.createElement('div');
+    showcase.className = 'case-showcase';
+    showcase.setAttribute('aria-label', 'Galeria visual do projeto');
+    const oldProgress = caseIndex?.querySelector('.case-progress');
+    oldProgress?.remove();
+    const pageProgress = document.createElement('div');
+    pageProgress.className = 'case-gallery-progress';
+    pageProgress.setAttribute('role', 'progressbar');
+    pageProgress.setAttribute('aria-label', 'Progresso na galeria do projeto');
+    pageProgress.setAttribute('aria-valuemin', '0');
+    pageProgress.setAttribute('aria-valuemax', '100');
+    pageProgress.setAttribute('aria-valuenow', '0');
+    const progressFill = document.createElement('span');
+    progressFill.className = 'case-gallery-progress-fill';
+    pageProgress.append(progressFill);
+    document.body.append(pageProgress);
+
+    const demoVideo = panels.map(panel => panel.querySelector('video')).find(Boolean);
+    if (demoVideo) {
+        const demoFigure = document.createElement('figure');
+        demoFigure.className = 'case-showcase-demo';
+        const demoClone = demoVideo.cloneNode(true);
+        demoClone.removeAttribute('autoplay');
+        demoClone.setAttribute('controls', '');
+        demoClone.setAttribute('preload', 'metadata');
+        demoClone.muted = true;
+        demoFigure.append(demoClone);
+        const originalDemoFrame = demoVideo.closest('.case-preview-frame');
+        if (originalDemoFrame) originalDemoFrame.remove();
+        else demoVideo.remove();
+        const demoCaption = document.createElement('figcaption');
+        demoCaption.textContent = 'Demonstração do projeto';
+        demoFigure.append(demoCaption);
+        showcase.append(demoFigure);
+    }
+    if (!demoVideo) {
+        const previewImage = panels.map(panel => panel.querySelector('.case-preview-frame img')).find(Boolean);
+        if (previewImage) {
+            const imageFigure = document.createElement('figure');
+            imageFigure.className = 'case-showcase-demo';
+            const imageClone = previewImage.cloneNode(true);
+            imageClone.loading = 'eager';
+            imageFigure.append(imageClone);
+            showcase.append(imageFigure);
+        }
+    }
+    caseContent?.before(showcase);
+
+    const infoDialog = document.createElement('dialog');
+    infoDialog.className = 'case-info-dialog';
+    infoDialog.setAttribute('aria-labelledby', 'case-info-dialog-title');
+    const dialogHeader = document.createElement('header');
+    dialogHeader.className = 'case-info-dialog-header';
+    const dialogHeading = document.createElement('div');
+    const dialogEyebrow = document.createElement('p');
+    dialogEyebrow.textContent = 'FICHA DO PROJETO';
+    const dialogTitle = document.createElement('h2');
+    dialogTitle.id = 'case-info-dialog-title';
+    dialogTitle.textContent = 'Informações técnicas';
+    dialogTitle.textContent = caseHeader?.querySelector('h1')?.textContent.trim() || 'Projeto';
+    dialogHeading.append(dialogEyebrow, dialogTitle);
+    const dialogClose = document.createElement('button');
+    dialogClose.type = 'button';
+    dialogClose.className = 'case-info-dialog-close';
+    dialogClose.setAttribute('aria-label', 'Fechar informações do projeto');
+    dialogClose.innerHTML = '<span aria-hidden="true">×</span> Fechar';
+    const dialogFacts = document.createElement('div');
+    dialogFacts.className = 'case-info-dialog-facts';
+    const dialogBody = document.createElement('div');
+    dialogBody.className = 'case-info-dialog-body';
+    if (caseIndex) {
+        const indexLabel = caseIndex.querySelector('.case-index-label');
+        if (indexLabel) indexLabel.textContent = 'Conteúdo técnico';
+        caseIndex.classList.remove('is-stuck');
+        dialogBody.append(caseIndex);
+    }
+    const dialogContent = document.createElement('div');
+    dialogContent.className = 'case-info-dialog-content';
+    if (caseSummary) dialogFacts.append(caseSummary);
+    if (caseFacts) dialogFacts.append(caseFacts);
+    if (projectActions) dialogFacts.append(projectActions);
+    dialogHeader.append(dialogHeading, dialogClose);
+    const overviewPanel = panels[0];
+    const overviewHeading = overviewPanel?.querySelector('h2');
+    if (overviewHeading) overviewHeading.after(dialogFacts);
+    else overviewPanel?.prepend(dialogFacts);
+    if (caseContent) dialogContent.append(caseContent);
+    const subsectionParents = new Set(
+        panels.flatMap(panel => [...panel.querySelectorAll('h3.case-subsection-heading')]
+            .filter(heading => !heading.closest('.case-decision, .case-evidence-placeholder'))
+            .map(heading => heading.parentElement))
+    );
+    subsectionParents.forEach(parent => {
+        if (!parent) return;
+        const headings = [...parent.children].filter(child => child.matches('h3.case-subsection-heading'));
+        headings.forEach((heading, index) => {
+            const nextHeading = headings[index + 1] || null;
+            const card = document.createElement('div');
+            card.className = 'case-info-subsection-card';
+            parent.insertBefore(card, heading);
+            let item = heading;
+            while (item && item !== nextHeading && !item.matches('.case-section-next')) {
+                const next = item.nextElementSibling;
+                card.append(item);
+                item = next;
+            }
+        });
+    });
+    dialogBody.append(dialogContent);
+    infoDialog.append(dialogHeader, dialogBody);
+    document.body.append(infoDialog);
+
+    const infoTrigger = document.createElement('button');
+    infoTrigger.type = 'button';
+    infoTrigger.className = 'case-info-trigger';
+    infoTrigger.innerHTML = 'Informações técnicas <span aria-hidden="true">↗</span>';
+    const headerActions = document.createElement('div');
+    headerActions.className = 'project-actions case-header-actions';
+    headerActions.append(infoTrigger);
+    caseHeader?.append(headerActions);
+    let activeIndex = -1;
     document.body.classList.add('case-enhanced');
     document.querySelector('.case-mobile-navigation')?.removeAttribute('hidden');
 
     menu.setAttribute('role', 'tablist');
-    const updateOrientation = () => menu.setAttribute('aria-orientation', mobile.matches ? 'horizontal' : 'vertical');
-    updateOrientation();
-    mobile.addEventListener('change', updateOrientation);
+    menu.setAttribute('aria-orientation', 'vertical');
     tabs.forEach((tab, index) => {
         tab.setAttribute('role', 'tab');
         tab.setAttribute('aria-controls', panels[index].id);
@@ -1113,37 +1252,41 @@ if (skillIcons.length > 0) {
     });
 
     function activate(index, updateHash = false) {
+        const changed = index !== activeIndex;
         tabs.forEach((tab, position) => {
             const selected = position === index;
             tab.setAttribute('aria-selected', String(selected));
             if (selected) tab.setAttribute('aria-current', 'step');
             else tab.removeAttribute('aria-current');
             tab.tabIndex = selected ? 0 : -1;
-            panels[position].hidden = !selected;
-            panels[position].querySelectorAll('video').forEach(video => {
-                if (!selected) {
-                    video.pause();
-                } else {
-                    if (video.preload === 'none') {
-                        video.preload = 'metadata';
-                        video.load();
+            panels[position].hidden = infoDialog.open ? !selected : false;
+            if (changed) {
+                panels[position].querySelectorAll('video').forEach(video => {
+                    if (!selected) {
+                        video.pause();
+                    } else {
+                        if (video.preload === 'none') {
+                            video.preload = 'metadata';
+                            video.load();
+                        }
+                        if (video.autoplay) {
+                            video.muted = true;
+                            video.play().catch(() => {
+                                // Os controles permitem iniciar caso o navegador bloqueie o autoplay.
+                            });
+                        }
                     }
-                    if (video.autoplay) {
-                        video.muted = true;
-                        video.play().catch(() => {
-                            // Os controles permitem iniciar caso o navegador bloqueie o autoplay.
-                        });
-                    }
-                }
-            });
+                });
+            }
         });
+        activeIndex = index;
         if (sectionSelect) {
             sectionSelect.value = String(index);
             sectionSelect.style.setProperty('--selected-tab-color', getComputedStyle(tabs[index]).getPropertyValue('--tab-color').trim());
             sectionSelect.style.setProperty('--selected-tab-ink', getComputedStyle(tabs[index]).getPropertyValue('--tab-ink').trim());
         }
         // Project navigation belongs to the conclusion, after the internal reading flow.
-        if (pagination) pagination.hidden = index !== panels.length - 1;
+        if (pagination) pagination.hidden = false;
         if (updateHash) history.replaceState(history.state, '', tabs[index].hash);
     }
 
@@ -1154,8 +1297,61 @@ if (skillIcons.length > 0) {
 
     function scrollToPanel(index) {
         const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-        panels[index].scrollIntoView({ block: 'start', behavior });
+        if (infoDialog.open) {
+            const areaBounds = dialogContent.getBoundingClientRect();
+            const panelBounds = panels[index].getBoundingClientRect();
+            dialogContent.scrollTo({
+                top: dialogContent.scrollTop + panelBounds.top - areaBounds.top,
+                behavior
+            });
+            return;
+        }
+        const hasInternalScroll = scrollArea && scrollArea.scrollHeight > scrollArea.clientHeight + 1
+            && getComputedStyle(scrollArea).overflowY !== 'visible';
+        if (!hasInternalScroll) {
+            panels[index].scrollIntoView({ block: 'start', behavior });
+            return;
+        }
+        const areaBounds = scrollArea.getBoundingClientRect();
+        const panelBounds = panels[index].getBoundingClientRect();
+        scrollArea.scrollTo({
+            top: scrollArea.scrollTop + panelBounds.top - areaBounds.top,
+            behavior
+        });
     }
+
+    function updateProjectProgress() {
+        if (!pageProgress || !progressFill || !panels.length) return;
+        const startElement = showcase;
+        const endElement = pagination || panels[panels.length - 1];
+        const start = startElement.getBoundingClientRect().top + window.scrollY;
+        const end = endElement.getBoundingClientRect().bottom + window.scrollY;
+        const readingPosition = window.scrollY + window.innerHeight * .25;
+        const ratio = Math.max(0, Math.min(1, (readingPosition - start) / Math.max(1, end - start)));
+        progressFill.style.transform = `scaleX(${ratio})`;
+        pageProgress.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    }
+
+    function updateActiveFromScroll() {
+        const headerHasPassed = window.scrollY > 72;
+        pageProgress.classList.toggle('is-visible', headerHasPassed);
+        updateProjectProgress();
+    }
+
+    infoTrigger.addEventListener('click', () => {
+        infoDialog.showModal();
+        activate(0, false);
+        dialogContent.scrollTop = 0;
+        dialogClose.focus();
+    });
+    dialogClose.addEventListener('click', () => infoDialog.close());
+    infoDialog.addEventListener('click', event => {
+        if (event.target === infoDialog) infoDialog.close();
+    });
+    infoDialog.addEventListener('close', () => {
+        panels.forEach(panel => { panel.hidden = false; });
+        infoTrigger.focus();
+    });
 
     // Internal actions reveal the next section before moving focus to its content.
     document.querySelectorAll('.case-header-actions a[href^="#case-panel-"], .case-section-next').forEach(link => {
@@ -1176,7 +1372,10 @@ if (skillIcons.length > 0) {
 
     function activateFromHash() {
         const index = tabs.findIndex(tab => tab.hash === location.hash);
-        activate(index < 0 ? 0 : index);
+        const selectedIndex = index < 0 ? 0 : index;
+        if (index >= 0 && !infoDialog.open) infoDialog.showModal();
+        activate(selectedIndex);
+        if (index >= 0) requestAnimationFrame(() => scrollToPanel(selectedIndex));
     }
 
     tabs.forEach((tab, index) => {
@@ -1203,12 +1402,20 @@ if (skillIcons.length > 0) {
     });
     window.addEventListener('hashchange', activateFromHash);
     activateFromHash();
+    scrollArea?.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+    window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+    window.addEventListener('resize', updateActiveFromScroll, { passive: true });
+    requestAnimationFrame(updateActiveFromScroll);
+    if ('ResizeObserver' in window) {
+        const projectResizeObserver = new ResizeObserver(updateProjectProgress);
+        if (showcase) projectResizeObserver.observe(showcase);
+    }
 })();
 /* fim de navegação por categorias no mapa do projeto */
 
 /* Imagens das abas ampliadas dentro do site. */
 (() => {
-    const images = document.querySelectorAll('.case-panel img');
+    const images = document.querySelectorAll('.case-showcase img, .case-panel img');
     if (!images.length) return;
 
     const dialog = document.createElement('dialog');
