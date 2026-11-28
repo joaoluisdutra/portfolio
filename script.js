@@ -246,7 +246,7 @@ function initializeCertificateSkillsCloud() {
                         const meta = document.createElement('span');
                         meta.className = 'cert-institution-meta';
                         meta.textContent = institution.toLocaleUpperCase('pt-BR');
-                        titleCell.insertBefore(meta, titleCell.querySelector('strong') || titleCell.firstChild);
+                        titleCell.append(meta);
                     }
                 }
                 const categories = categoryAssignments[title] || [];
@@ -519,7 +519,6 @@ function initializeCertificatePopover() {
         popover.id = 'cert-hover-popover';
         row.setAttribute('aria-describedby', popover.id);
         const bounds = row.getBoundingClientRect();
-        const width = Math.min(320, window.innerWidth - 32);
         const railBounds = rail.getBoundingClientRect();
         const leftOfList = railBounds.left - width - 18;
         const rightOfList = railBounds.right + 18;
@@ -535,6 +534,23 @@ function initializeCertificatePopover() {
     };
 
     rail.querySelectorAll('.certificate-row:not(.header)').forEach(row => {
+        const title = row.querySelector(':scope > .col:first-child strong');
+        if (title && !title.dataset.lettersWrapped) {
+            const letters = document.createDocumentFragment();
+            [...title.textContent].forEach((character, index) => {
+                if (character === ' ') {
+                    letters.append(document.createTextNode(' '));
+                    return;
+                }
+                const letter = document.createElement('span');
+                letter.className = 'cert-title-letter';
+                letter.style.setProperty('--letter-delay', `${index * 10}ms`);
+                letter.textContent = character;
+                letters.append(letter);
+            });
+            title.replaceChildren(letters);
+            title.dataset.lettersWrapped = 'true';
+        }
         row.addEventListener('pointerenter', () => show(row));
         row.addEventListener('pointerleave', scheduleClose);
         row.addEventListener('focusin', () => show(row));
@@ -550,9 +566,76 @@ function initializeCertificatePopover() {
     window.addEventListener('resize', () => activeRow && show(activeRow), { passive: true });
 }
 
+function initializeCertificateDetailsDropdowns() {
+    const page = document.querySelector('.certificates-page');
+    const rail = page?.querySelector('.cert-list-rail');
+    if (!page || !rail || rail.dataset.detailsDropdownsInitialized) return;
+    rail.dataset.detailsDropdownsInitialized = 'true';
+
+    const identityHoverColors = ['#4A90E2', '#b0d411', '#ff2d55', '#ff6b00'];
+    rail.querySelectorAll('.certificate-row:not(.header)').forEach((row, index) => {
+        const hoverColor = identityHoverColors[index % identityHoverColors.length];
+        row.style.setProperty('--cert-row-hover-color', hoverColor);
+        const titleColumn = row.querySelector(':scope > .col:first-child');
+        const title = titleColumn?.querySelector('strong');
+        if (!titleColumn || !title) return;
+
+        const panel = document.createElement('div');
+        panel.className = 'certificate-details-dropdown';
+        panel.id = `certificate-details-${index + 1}`;
+        panel.hidden = true;
+
+        const institution = row.querySelector(':scope > .col:nth-child(2) img')?.alt?.trim();
+        const description = row.querySelector(':scope > .col:nth-child(4) .cert-description');
+        const certificateLink = row.querySelector(':scope > .col:nth-child(3) .cert-link');
+        if (institution) {
+            const institutionLabel = document.createElement('p');
+            institutionLabel.className = 'certificate-details-institution';
+            institutionLabel.textContent = institution;
+            panel.append(institutionLabel);
+        }
+        if (description) panel.append(description.cloneNode(true));
+        if (certificateLink) {
+            const link = certificateLink.cloneNode(true);
+            link.className = 'certificate-details-link';
+            link.textContent = 'Acessar certificado';
+            panel.append(link);
+        }
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'certificate-details-toggle';
+        toggle.textContent = '>';
+        toggle.setAttribute('aria-label', `Ver informações de ${title.textContent.trim()}`);
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', panel.id);
+        titleColumn.append(toggle);
+        row.after(panel);
+
+        toggle.addEventListener('click', () => {
+            const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.textContent = '>';
+            toggle.setAttribute('aria-label', `${isOpen ? 'Ocultar' : 'Ver'} informações de ${title.textContent.trim()}`);
+            panel.hidden = !isOpen;
+        });
+        row.addEventListener('click', event => {
+            if (event.target.closest('a, button')) return;
+            const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            panel.hidden = !isOpen;
+        });
+        row.addEventListener('keydown', event => {
+            if (event.target !== row || !['Enter', ' '].includes(event.key)) return;
+            event.preventDefault();
+            toggle.click();
+        });
+    });
+}
+
 function initializePortfolio() {
 initializeCertificateSkillsCloud();
-initializeCertificatePopover();
+initializeCertificateDetailsDropdowns();
 document.querySelectorAll('.education-page .phase-card').forEach((phase, index) => {
     const summary = phase.querySelector(':scope > .phase-header');
     const panel = phase.querySelector(':scope > .subjects-list');
@@ -778,49 +861,6 @@ document.addEventListener('mousedown', (e) => {
 /* fim de menu de navegação global */
 
 /* início de resumo da formação acadêmica */
-const markerSi = document.querySelector('.marker-si');
-const siPopup = document.querySelector('.si-popup');
-
-if (markerSi && siPopup) {
-    const positionSiPopup = () => {
-        if (window.matchMedia('(max-width: 768px)').matches) return;
-        markerSi.classList.remove('popup-left');
-        siPopup.style.top = '50%';
-        siPopup.style.transform = '';
-
-        const rect = siPopup.getBoundingClientRect();
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
-
-        if (rect.right > viewportWidth) {
-            markerSi.classList.add('popup-left');
-        }
-
-        const updatedRect = siPopup.getBoundingClientRect();
-        const margin = 20;
-
-        if (updatedRect.top < margin) {
-            const shift = margin - updatedRect.top;
-            siPopup.style.top = `calc(50% + ${shift}px)`;
-        } else if (updatedRect.bottom > viewportHeight - margin) {
-            const shift = updatedRect.bottom - (viewportHeight - margin);
-            siPopup.style.top = `calc(50% - ${shift}px)`;
-        }
-    };
-    markerSi.addEventListener('mouseenter', positionSiPopup);
-    markerSi.addEventListener('focusin', positionSiPopup);
-
-    markerSi.addEventListener('mouseleave', () => {
-        setTimeout(() => {
-            if (!markerSi.matches(':hover')) {
-                siPopup.style.top = '';
-                siPopup.style.transform = '';
-            }
-        }, 400);
-    });
-}
-/* fim de resumo da formação acadêmica */
-
 /* início de filtros do catálogo de projetos */
 (() => {
     const initializeProjectCardVideos = () => {
@@ -1314,6 +1354,145 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializePortfolio, { once: true });
 } else {
     initializePortfolio();
+}
+
+function initializeProjectEditorialIndex() {
+    const page = document.querySelector('.projects-page');
+    const gallery = page?.querySelector('.project-gallery');
+    const cards = [...(gallery?.querySelectorAll('.project-card') || [])];
+    if (!page || !gallery || !cards.length) return;
+
+    cards.forEach((card, index) => {
+        const number = card.querySelector('.project-number');
+        if (number) number.textContent = String(index + 1).padStart(2, '0');
+        const title = card.querySelector('.project-title');
+        if (!title) return;
+        if (!title.dataset.lettersWrapped) {
+            const titleText = title.textContent.trim();
+            title.setAttribute('aria-label', titleText);
+            const letters = document.createDocumentFragment();
+            [...titleText].forEach((character, letterIndex) => {
+                if (character === ' ') {
+                    letters.append(document.createTextNode(' '));
+                    return;
+                }
+                const letter = document.createElement('span');
+                letter.className = 'project-title-letter';
+                letter.style.setProperty('--letter-delay', `${letterIndex * 12}ms`);
+                letter.textContent = character;
+                letters.append(letter);
+            });
+            title.replaceChildren(letters);
+            title.dataset.lettersWrapped = 'true';
+        }
+        if (card.querySelector('.project-index-category')) return;
+        const category = (card.dataset.category || '').split('|').filter(Boolean)[0];
+        if (!category) return;
+        const label = document.createElement('span');
+        label.className = 'project-index-category';
+        label.textContent = category;
+        title.after(label);
+    });
+
+    const preview = document.createElement('aside');
+    preview.className = 'project-hover-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.hidden = true;
+    document.body.append(preview);
+
+    const hoverColors = ['#ff2d55', '#4A90E2', '#b0d411', '#ff6b00'];
+    const colorProject = card => {
+        const color = hoverColors[Math.floor(Math.random() * hoverColors.length)];
+        card.style.setProperty('--project-hover-color', color);
+    };
+    let closeTimer;
+    let activeCard = null;
+    const closePreview = () => {
+        preview.querySelector('video')?.pause();
+        preview.replaceChildren();
+        preview.hidden = true;
+        activeCard = null;
+    };
+    const scheduleClose = () => {
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => {
+            if (!preview.matches(':hover') && !preview.contains(document.activeElement) && !activeCard?.matches(':hover, :focus-within')) closePreview();
+        }, 140);
+    };
+    const positionPreview = card => {
+        const cardBounds = card.getBoundingClientRect();
+        const galleryBounds = gallery.getBoundingClientRect();
+        const sideGap = 22;
+        const availableRight = window.innerWidth - galleryBounds.right - sideGap - 16;
+        const availableLeft = galleryBounds.left - sideGap - 16;
+        const width = Math.max(150, Math.min(580, Math.max(availableRight, availableLeft)));
+        const left = availableRight >= width
+            ? galleryBounds.right + sideGap
+            : availableLeft >= width
+                ? galleryBounds.left - sideGap - width
+                : Math.max(16, Math.min(galleryBounds.right + sideGap, window.innerWidth - width - 16));
+        preview.style.width = `${width}px`;
+        const height = preview.getBoundingClientRect().height;
+        const top = Math.max(16, Math.min(cardBounds.top + (cardBounds.height - height) / 2, window.innerHeight - height - 16));
+        preview.style.left = `${left}px`;
+        preview.style.top = `${top}px`;
+    };
+    const showPreview = card => {
+        window.clearTimeout(closeTimer);
+        if (activeCard === card && !preview.hidden) {
+            positionPreview(card);
+            return;
+        }
+        activeCard = card;
+        const source = card.querySelector('.project-card-thumb');
+        if (!source) return;
+
+        preview.replaceChildren();
+        if (source instanceof HTMLVideoElement) {
+            const video = document.createElement('video');
+            video.className = 'project-hover-media';
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.preload = 'metadata';
+            if (source.poster) video.poster = source.poster;
+            video.src = source.dataset.videoSrc || source.currentSrc || source.src;
+            preview.append(video);
+            video.play().catch(() => {});
+        } else {
+            const image = document.createElement('img');
+            image.className = 'project-hover-media';
+            image.src = source.currentSrc || source.src;
+            image.alt = '';
+            preview.append(image);
+        }
+
+        preview.hidden = false;
+        positionPreview(card);
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('pointerenter', () => {
+            colorProject(card);
+            showPreview(card);
+        });
+        card.addEventListener('pointerleave', scheduleClose);
+        card.addEventListener('focusin', () => {
+            colorProject(card);
+            showPreview(card);
+        });
+        card.addEventListener('focusout', scheduleClose);
+    });
+    preview.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
+    preview.addEventListener('pointerleave', scheduleClose);
+    window.addEventListener('resize', () => activeCard && positionPreview(activeCard), { passive: true });
+    window.addEventListener('scroll', () => activeCard && positionPreview(activeCard), { passive: true, capture: true });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeProjectEditorialIndex, { once: true });
+} else {
+    initializeProjectEditorialIndex();
 }
 
 function initializeCertificateLogoCarousel() {

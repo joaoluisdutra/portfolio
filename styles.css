@@ -5300,6 +5300,169 @@ html:has(.case-image-dialog[open]) { overflow: hidden; }
         column-gap: 20px;
     }
 }
+
+/* Final hover palette override: preserve the four identity colors across every certificate. */
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(n):is(:hover, :focus-within) {
+    background: var(--cert-row-hover-color) !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(n):is(:hover, :focus-within) .certificate-details-toggle {
+    color: #10100e !important;
+}
+
+/* Final side gutter override for both index pages. */
+.projects-page .projects-page-container {
+    padding-left: clamp(48px, 5vw, 72px) !important;
+    padding-right: clamp(24px, 3vw, 44px) !important;
+}
+.certificates-page .cert-page-container {
+    padding-left: clamp(48px, 5vw, 72px) !important;
+    padding-right: clamp(24px, 3vw, 44px) !important;
+}
+.certificates-page .cert-list-rail { width: 100% !important; max-width: 1280px !important; }
+@media (max-width: 960px) {
+    .projects-page .projects-page-container,
+    .certificates-page .cert-page-container {
+        padding-left: 32px !important;
+        padding-right: 20px !important;
+    }
+}
+
+/* Reduce the side gutters on the project and certificate indexes. */
+.projects-page .projects-page-container {
+    padding-left: clamp(64px, 7vw, 96px) !important;
+    padding-right: clamp(32px, 5vw, 72px) !important;
+}
+.certificates-page .cert-page-container {
+    padding-left: clamp(64px, 7vw, 96px) !important;
+    padding-right: clamp(32px, 5vw, 72px) !important;
+}
+.certificates-page .cert-list-rail { width: min(100%, 1200px) !important; }
+@media (max-width: 960px) {
+    .projects-page .projects-page-container,
+    .certificates-page .cert-page-container {
+        padding-left: clamp(32px, 7vw, 64px) !important;
+        padding-right: 24px !important;
+    }
+}
+
+.certificates-page .certificate-details-toggle {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: 1px solid currentColor !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #161616 !important;
+    font: inherit !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+.certificates-page .certificate-details-toggle:hover,
+.certificates-page .certificate-details-toggle:focus-visible {
+    background: #161616 !important;
+    color: #f7f7f4 !important;
+}
+.certificates-page .certificate-details-dropdown {
+    margin: 0 0 12px 42px !important;
+    padding: 2px 0 18px !important;
+    max-width: 720px !important;
+}
+.certificates-page .certificate-details-dropdown[hidden] { display: none !important; }
+.certificates-page .certificate-details-institution {
+    margin: 0 0 7px !important;
+    color: #666 !important;
+    font-size: .68rem !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+}
+.certificates-page .certificate-details-dropdown .cert-description {
+    margin: 0 0 12px !important;
+    color: #292929 !important;
+    font-size: .95rem !important;
+    line-height: 1.55 !important;
+}
+.certificates-page .certificate-details-link {
+    display: inline-block !important;
+    color: inherit !important;
+    font-size: .78rem !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
+
+/* Keep each certificate on one compact index line, with a quiet expand control. */
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) {
+    min-height: 0 !important;
+    padding: 12px 0 !important;
+    align-items: center !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(64px, max-content) 30px !important;
+    align-items: center !important;
+    gap: 8px 18px !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child strong {
+    grid-column: 1 !important;
+    min-width: 0 !important;
+    line-height: 1.12 !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child .cert-institution-meta {
+    grid-column: 2 !important;
+    justify-self: end !important;
+    font-size: .64rem !important;
+}
+.certificates-page .certificate-details-toggle {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    width: 28px !important;
+    height: 28px !important;
+    flex: none !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 1.35rem !important;
+    font-weight: 300 !important;
+}
+.certificates-page .certificate-details-toggle:hover,
+.certificates-page .certificate-details-toggle:focus-visible {
+    background: transparent !important;
+    color: var(--cert-row-hover-color, #1689e8) !important;
+}
+.certificates-page .certificate-details-dropdown {
+    margin: 0 48px 10px 42px !important;
+    padding: 0 0 16px !important;
+}
+@media (max-width: 600px) {
+    .certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child {
+        grid-template-columns: minmax(0, 1fr) 30px !important;
+        gap: 8px !important;
+    }
+    .certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child .cert-institution-meta {
+        display: none !important;
+    }
+    .certificates-page .certificate-details-dropdown { margin-right: 0 !important; }
+}
+.certificates-page .certificate-details-toggle {
+    transform: rotate(90deg) !important;
+    transition: transform 180ms ease !important;
+}
+.certificates-page .certificate-details-toggle[aria-expanded="true"] {
+    transform: rotate(-90deg) !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) {
+    cursor: pointer !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(n):is(:hover, :focus-within) {
+    background: color-mix(in srgb, var(--cert-row-hover-color) 18%, transparent) !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(n):is(:hover, :focus-within) .certificate-details-toggle {
+    color: var(--cert-row-hover-color) !important;
+}
 @media (max-width: 380px) {
     .certificates-page .cert-skills-cloud { column-count: 1; }
 }
@@ -7920,3 +8083,924 @@ body.certificates-page .contact-footer .contact-form label {
 .certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(4n + 3):is(:hover, :focus-within) { background: #ff2d55 !important; }
 .certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(4n + 4):is(:hover, :focus-within) { background: #b0d411 !important; }
 .certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(4n + 1):is(:hover, :focus-within) { background: #ff6b00 !important; }
+
+/* Project index: centered list with a video preview beside the hovered row. */
+.projects-page .projects-page-container {
+    display: flex !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100svh;
+    min-height: 620px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    overflow: visible;
+}
+.projects-page .breadcrumb,
+.projects-page .projects-page-header,
+.projects-page .projects-toolbar { display: none !important; }
+.projects-page .project-gallery {
+    display: block !important;
+    width: min(760px, calc(100vw - 48px)) !important;
+    max-width: 760px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: visible;
+}
+.projects-page .project-gallery .gallery-track {
+    display: flex !important;
+    width: 100% !important;
+    max-height: min(76svh, 620px);
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 6px 14px 6px 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(8,8,8,.3) transparent;
+}
+.projects-page .project-gallery .project-card {
+    position: relative !important;
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 58px !important;
+    grid-template-columns: 42px max-content minmax(0,1fr) !important;
+    align-items: baseline !important;
+    gap: 0 12px !important;
+    margin: 0 !important;
+    padding: 9px 0 10px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(8,8,8,.15) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    text-decoration: none;
+}
+.projects-page .project-gallery .project-number {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+    color: #161616;
+    font-size: .68rem !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+}
+.projects-page .project-number::before { content: "["; }
+.projects-page .project-number::after { content: "]"; }
+.projects-page .project-gallery .project-title {
+    display: block !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #111;
+    font-size: clamp(1.35rem, 2.8vw, 2.4rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.045em !important;
+    white-space: nowrap;
+}
+.projects-page .project-index-category {
+    display: block !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 !important;
+    color: #333;
+    font-size: .74rem;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.projects-page .project-index-category::before { content: "["; }
+.projects-page .project-index-category::after { content: "]"; }
+.projects-page .project-gallery .project-card:is(:hover, :focus-visible) .project-title,
+.projects-page .project-gallery .project-card:is(:hover, :focus-visible) .project-index-category {
+    color: #ff2d55 !important;
+}
+.projects-page .project-gallery .project-card:focus-visible {
+    outline: 2px solid var(--identity-blue) !important;
+    outline-offset: 3px;
+}
+.projects-page .project-gallery .project-card > .project-details,
+.projects-page .project-gallery .project-card > .project-card-thumb,
+.projects-page .project-gallery .project-card > .project-open { display: none !important; }
+.projects-page .project-hover-preview {
+    position: fixed;
+    z-index: 1200;
+    width: 240px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(8,8,8,.2);
+    background: #e8e8e2;
+    box-shadow: 0 12px 32px rgba(8,8,8,.16);
+    pointer-events: auto;
+}
+.projects-page .project-hover-preview[hidden] { display: none !important; }
+.projects-page .project-hover-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media (max-width: 960px) {
+    .projects-page .projects-page-container { min-height: 100svh; padding-inline: 20px !important; }
+    .projects-page .project-gallery { width: min(680px, calc(100vw - 40px)) !important; }
+    .projects-page .project-gallery .gallery-track { max-height: 76svh; }
+    .projects-page .project-gallery .project-card { grid-template-columns: 34px minmax(0,max-content) minmax(0,1fr) !important; gap: 0 8px !important; }
+    .projects-page .project-gallery .project-title { font-size: clamp(1.2rem, 4vw, 2rem) !important; white-space: normal; }
+    .projects-page .project-index-category { font-size: .68rem; white-space: normal; }
+}
+@media (max-width: 680px) {
+    .projects-page .project-hover-preview {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        left: 16px !important;
+        top: auto !important;
+        width: auto !important;
+        max-width: 320px;
+        margin-left: auto;
+    }
+    .projects-page .project-gallery .project-card { min-height: 54px !important; }
+}
+.projects-page .project-gallery .project-card[hidden] { display: none !important; }
+/* Keep a semantic page heading for assistive technology without changing the index layout. */
+.projects-page .projects-page-header {
+    position: absolute !important;
+    display: block !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Compact, line-free project index with a larger preview and letter hover motion. */
+.projects-page .project-gallery { width: min(640px, calc(100vw - 48px)) !important; }
+.projects-page .project-gallery .gallery-track {
+    max-height: min(76svh, 620px);
+    padding: 0 8px 0 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(8,8,8,.18) transparent;
+}
+.projects-page .project-gallery .gallery-track::-webkit-scrollbar { width: 3px; }
+.projects-page .project-gallery .gallery-track::-webkit-scrollbar-track { background: transparent; }
+.projects-page .project-gallery .gallery-track::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: rgba(8,8,8,.18);
+}
+.projects-page .project-gallery .project-card {
+    min-height: 52px !important;
+    padding: 6px 0 !important;
+    border-bottom: 0 !important;
+}
+.projects-page .project-title-letter {
+    display: inline-block;
+    transform-origin: 50% 80%;
+}
+.projects-page .project-gallery .project-card:is(:hover, :focus-visible) .project-title-letter {
+    animation: project-letter-wave 520ms cubic-bezier(.2,.75,.2,1) both;
+    animation-delay: var(--letter-delay);
+}
+.projects-page .project-hover-preview {
+    width: 320px;
+    border: 0;
+    background: #e8e8e2;
+    box-shadow: 0 16px 40px rgba(8,8,8,.2);
+}
+@keyframes project-letter-wave {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    38% { transform: translateY(-.16em) rotate(-3deg); }
+    72% { transform: translateY(.035em) rotate(1deg); }
+}
+@media (max-width: 960px) {
+    .projects-page .project-gallery { width: min(620px, calc(100vw - 48px)) !important; }
+    .projects-page .project-gallery .project-card { min-height: 48px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .projects-page .project-gallery .project-card:is(:hover, :focus-visible) .project-title-letter { animation: none; }
+}
+
+/* Center the actual text column and keep each project row compact. */
+.projects-page .project-gallery {
+    width: max-content !important;
+    max-width: min(760px, calc(100vw - 48px)) !important;
+}
+.projects-page .project-gallery .gallery-track {
+    display: flex !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    align-content: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(8,8,8,.16) transparent;
+}
+.projects-page .project-gallery .gallery-track::-webkit-scrollbar { width: 2px; }
+.projects-page .project-gallery .gallery-track::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.projects-page .project-gallery .project-card {
+    width: max-content !important;
+    max-width: 100% !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    flex: 0 0 52px !important;
+    grid-template-columns: 42px max-content max-content !important;
+    gap: 0 10px !important;
+    padding: 4px 0 !important;
+    border: 0 !important;
+}
+.projects-page .project-gallery .project-title {
+    width: max-content !important;
+    max-width: none !important;
+}
+.projects-page .project-index-category {
+    width: max-content !important;
+    max-width: none !important;
+}
+@media (max-width: 960px) {
+    .projects-page .project-gallery { width: max-content !important; max-width: calc(100vw - 48px) !important; }
+    .projects-page .project-gallery .project-gallery-track,
+    .projects-page .project-gallery .gallery-track { max-width: 100% !important; }
+    .projects-page .project-gallery .project-card {
+        height: 48px !important;
+        min-height: 48px !important;
+        flex-basis: 48px !important;
+    }
+}
+
+/* Project hover color is randomly assigned from the identity palette in JavaScript. */
+.projects-page .project-gallery .project-card:is(:hover, :focus-visible) .project-title,
+.projects-page .project-gallery .project-card:is(:hover, :focus-visible) .project-index-category {
+    color: var(--project-hover-color, #ff2d55) !important;
+}
+
+/* Keep project and page scrolling active while hiding their scrollbar chrome. */
+.projects-page .project-gallery .gallery-track {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none;
+}
+.projects-page .project-gallery .gallery-track::-webkit-scrollbar { display: none !important; }
+html:has(body.projects-page) { scrollbar-width: none; -ms-overflow-style: none; }
+html:has(body.projects-page)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Show every project row in normal page flow; remove the nested scrolling panel. */
+.projects-page .projects-page-container {
+    height: auto !important;
+    min-height: 100svh !important;
+    justify-content: center !important;
+    padding-top: 88px !important;
+    padding-bottom: 72px !important;
+    overflow: visible !important;
+}
+.projects-page .project-gallery {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+.projects-page .project-gallery .gallery-track {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    scrollbar-width: none !important;
+}
+
+/* Left-align the project index and reserve a wider adjacent area for the preview. */
+.projects-page .projects-page-container {
+    align-items: flex-start !important;
+    padding-left: clamp(80px, 14vw, 190px) !important;
+    padding-right: 24px !important;
+}
+.projects-page .project-gallery { margin-left: 0 !important; margin-right: 0 !important; }
+.projects-page .project-hover-preview { width: 440px; }
+@media (max-width: 960px) {
+    .projects-page .projects-page-container {
+        padding-left: clamp(32px, 8vw, 72px) !important;
+        padding-right: 24px !important;
+    }
+}
+@media (max-width: 680px) {
+    .projects-page .project-hover-preview { max-width: 320px; }
+}
+
+/* Give the project preview much more visual presence beside the index. */
+.projects-page .project-hover-preview { width: 580px; }
+
+/* Use the same bracketed index numbers on both project and certificate lists. */
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header)::before {
+    content: "[" counter(certificate-index, decimal-leading-zero) "]" !important;
+}
+.projects-page .project-index-category::before { content: "(" !important; }
+.projects-page .project-index-category::after { content: ")" !important; }
+
+/* Match the projects index rhythm while preserving certificate categories and popovers. */
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) {
+    grid-template-columns: 42px minmax(0,1fr) !important;
+    grid-template-rows: auto !important;
+    align-items: baseline !important;
+    min-height: 52px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 7px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    transition: none !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header)::before {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: baseline !important;
+    padding-top: .48em !important;
+    color: #161616 !important;
+    font-size: .68rem !important;
+    line-height: 1.4 !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-items: baseline !important;
+    flex-wrap: wrap !important;
+    gap: 3px 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child::before { display: none !important; content: none !important; }
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child strong {
+    display: inline !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    color: #111 !important;
+    font-size: clamp(1.15rem, 2.1vw, 1.75rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.04em !important;
+}
+.certificates-page .cert-institution-meta {
+    position: static !important;
+    display: inline !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    color: #555 !important;
+    font-size: .72rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    text-overflow: clip !important;
+    text-transform: none !important;
+    transform: none !important;
+    white-space: nowrap !important;
+}
+.certificates-page .cert-institution-meta::before { content: "("; }
+.certificates-page .cert-institution-meta::after { content: ")"; }
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:nth-child(n+2) { display: none !important; }
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):is(:hover, :focus-within) {
+    margin: 0 !important;
+    padding: 7px 0 !important;
+    background: transparent !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):is(:hover, :focus-within) .cert-title-letter {
+    color: var(--cert-row-hover-color, #ff2d55) !important;
+    animation: project-letter-wave 520ms cubic-bezier(.2,.75,.2,1) both;
+    animation-delay: var(--letter-delay);
+}
+.certificates-page .cert-list-rail .category-group > summary { padding: 22px 0 10px !important; }
+.certificates-page .cert-list-rail .category-group .category-title {
+    font-size: .65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .1em !important;
+}
+@media (max-width: 800px) {
+    .certificates-page .cert-list-rail .category-group .certificate-row:not(.header) {
+        grid-template-columns: 34px minmax(0,1fr) !important;
+    }
+    .certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child strong {
+        font-size: clamp(1.05rem, 4vw, 1.4rem) !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .certificates-page .cert-list-rail .cert-title-letter { animation: none !important; }
+}
+.certificates-page .cert-list-rail .category-group .cert-course-categories { display: none !important; }
+
+/* Give the certification index more room and keep its labels steady on hover. */
+.certificates-page .cert-page-container {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important;
+    column-gap: clamp(40px, 6vw, 84px) !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):is(:hover, :focus-within) .cert-title-letter {
+    color: inherit !important;
+    animation: none !important;
+}
+
+/* Reserve a dedicated institution column so long certificate titles wrap before it. */
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) max-content !important;
+    grid-template-rows: auto !important;
+    align-items: baseline !important;
+    column-gap: 12px !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child strong {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-wrap: normal !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header) > .col:first-child .cert-institution-meta {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: auto !important;
+    max-width: 180px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    transform: none !important;
+    white-space: nowrap !important;
+    justify-self: end !important;
+}
+
+/* Expand the certification rail while preserving usable width for the headline. */
+.certificates-page .cert-page-container {
+    width: min(100% - 72px, 1440px) !important;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) !important;
+    column-gap: clamp(36px, 4vw, 56px) !important;
+}
+.certificates-page .cert-page-header .title {
+    font-size: clamp(3rem, 4.8vw, 5.4rem) !important;
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+    .certificates-page .cert-page-header .title { font-size: clamp(2.8rem, 4.5vw, 3.4rem) !important; }
+}
+
+/* Slightly reduce the headline and supporting text scale. */
+.certificates-page .cert-page-header .title {
+    font-size: clamp(2.8rem, 4.3vw, 4.8rem) !important;
+}
+.certificates-page .cert-page-description {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+    .certificates-page .cert-page-header .title { font-size: clamp(2.6rem, 4vw, 3.1rem) !important; }
+}
+@media (max-width: 960px) {
+    .certificates-page .cert-page-header .title { font-size: clamp(2.8rem, 10vw, 4.4rem) !important; }
+    .certificates-page .cert-page-description { font-size: .95rem !important; }
+}
+
+/* Keep the certificate index as the page's only visual content. */
+.certificates-page .cert-page-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 100svh !important;
+    margin: 0 !important;
+    padding: 92px 7vw 72px clamp(80px, 14vw, 190px) !important;
+}
+.certificates-page .cert-page-header { display: none !important; }
+.certificates-page .cert-list-rail {
+    width: min(100%, 1040px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+@media (max-width: 960px) {
+    .certificates-page .cert-page-container {
+        height: auto !important;
+        min-height: 100svh !important;
+        padding: 88px 24px 36px clamp(32px, 8vw, 72px) !important;
+    }
+    .certificates-page .cert-list-rail {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+}
+
+/* Final hover palette override: preserve all four identity colors. */
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(n):is(:hover, :focus-within) {
+    background: var(--cert-row-hover-color) !important;
+}
+.certificates-page .cert-list-rail .category-group .certificate-row:not(.header):nth-child(n):is(:hover, :focus-within) .certificate-details-toggle {
+    color: #10100e !important;
+}
+
+/* Final side gutter override for both index pages. */
+.projects-page .projects-page-container {
+    padding-left: clamp(48px, 5vw, 72px) !important;
+    padding-right: clamp(24px, 3vw, 44px) !important;
+}
+.certificates-page .cert-page-container {
+    padding-left: clamp(48px, 5vw, 72px) !important;
+    padding-right: clamp(24px, 3vw, 44px) !important;
+}
+.certificates-page .cert-list-rail { width: 100% !important; max-width: 1280px !important; }
+@media (max-width: 960px) {
+    .projects-page .projects-page-container,
+    .certificates-page .cert-page-container {
+        padding-left: 32px !important;
+        padding-right: 20px !important;
+    }
+}
+
+/* Education page brought in line with the project and certificate indexes. */
+body.education-page {
+    --bg-color: #f7f7f3;
+    --text-color: #10100e;
+    background: #f7f7f3 !important;
+    color: #10100e !important;
+}
+.education-page .si-container {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100svh;
+    margin: 0 !important;
+    padding: 104px clamp(24px, 3vw, 44px) 80px clamp(48px, 5vw, 72px) !important;
+}
+.education-page .breadcrumb { display: none !important; }
+.education-page .uni-section {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 120px !important;
+    align-items: end !important;
+    gap: clamp(24px, 5vw, 64px) !important;
+    margin: 0 0 clamp(56px, 8vw, 104px) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.education-page .uni-title {
+    max-width: 14ch;
+    margin: 0 0 16px !important;
+    font-size: clamp(3rem, 6.8vw, 6.4rem) !important;
+    font-weight: 600 !important;
+    line-height: .91 !important;
+    letter-spacing: -.075em !important;
+    text-transform: uppercase;
+}
+.education-page .uni-section > div:first-child > p {
+    max-width: 62ch !important;
+    margin: 0 !important;
+    color: #353535 !important;
+    font-size: clamp(.95rem, 1.25vw, 1.08rem) !important;
+    line-height: 1.5 !important;
+}
+.education-page .education-logo-wrapper {
+    display: flex !important;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 0 !important;
+}
+.education-page .education-logo {
+    display: block !important;
+    width: min(100%, 112px) !important;
+    max-width: 112px !important;
+    height: auto;
+    filter: grayscale(1);
+    opacity: .82;
+}
+.education-page .uni-stats {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 32px !important;
+    margin: 28px 0 0 !important;
+}
+.education-page .stat-item {
+    min-width: 92px;
+    padding: 0 0 0 12px !important;
+    border: 0 !important;
+    border-left: 2px solid var(--identity-blue) !important;
+    background: transparent !important;
+}
+.education-page .stat-value {
+    margin: 0 0 5px !important;
+    font-size: 2rem !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    letter-spacing: -.06em !important;
+}
+.education-page .stat-label {
+    color: #555 !important;
+    font-size: .65rem !important;
+    line-height: 1.4 !important;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.education-page .phases-grid {
+    width: min(100%, 1280px);
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    counter-reset: education-phase;
+}
+.education-page .phase-card {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7d7d1 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.education-page .phase-header {
+    display: flex !important;
+    width: 100%;
+    min-height: 0 !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 17px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    cursor: pointer;
+    transform: none !important;
+}
+.education-page .phase-header:hover,
+.education-page .phase-card[open] > .phase-header {
+    background: transparent !important;
+    transform: none !important;
+}
+.education-page .phase-header .education-phase-title {
+    display: flex !important;
+    min-width: 0;
+    align-items: baseline !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    color: #10100e !important;
+    font-size: clamp(1.2rem, 2vw, 1.65rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.045em !important;
+}
+.education-page .phase-header .education-phase-title::before {
+    counter-increment: education-phase;
+    content: "[" counter(education-phase, decimal-leading-zero) "]";
+    flex: 0 0 38px;
+    color: #10100e;
+    font-size: .66rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+.education-page .phase-header .phase-subject-count {
+    color: #666 !important;
+    font-size: .7rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+}
+.education-page .phase-header .phase-status {
+    flex: 0 0 auto;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #626262 !important;
+    font-size: .66rem !important;
+    font-weight: 400 !important;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.education-page .phase-card:has(.status-current) > .phase-header .phase-status {
+    color: var(--identity-blue) !important;
+}
+.education-page .phase-toggle-icon {
+    flex: 0 0 9px !important;
+    width: 9px !important;
+    height: 9px !important;
+    margin: 0 5px 4px 8px !important;
+    border-right: 1px solid currentColor !important;
+    border-bottom: 1px solid currentColor !important;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+.education-page .phase-card[open] > .phase-header .phase-toggle-icon { transform: rotate(225deg) !important; }
+.education-page .phase-card[open] > .subjects-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    margin: 0 48px 28px !important;
+    padding: 6px 0 18px !important;
+    opacity: 1 !important;
+}
+.education-page .subject-item {
+    padding: 0 0 0 12px !important;
+    border: 0 !important;
+    border-left: 1px solid #d7d7d1 !important;
+    background: transparent !important;
+}
+.education-page .phase-card:has(.status-current) .subject-item { border-left-color: var(--identity-blue) !important; }
+.education-page .subject-item h4 {
+    margin: 0 0 5px !important;
+    color: #10100e !important;
+    font-size: .85rem !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+.education-page .subject-item p {
+    margin: 0 !important;
+    color: #5a5a5a !important;
+    font-size: .78rem !important;
+    line-height: 1.55 !important;
+}
+@media (max-width: 900px) {
+    .education-page .si-container { padding: 96px 24px 64px 40px !important; }
+    .education-page .phase-card[open] > .subjects-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+    .education-page .si-container { padding: 88px 20px 48px 28px !important; }
+    .education-page .uni-section {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 22px !important;
+        margin-bottom: 48px !important;
+    }
+    .education-page .uni-title { font-size: clamp(2.7rem, 12vw, 4.2rem) !important; }
+    .education-page .education-logo-wrapper { display: none !important; }
+    .education-page .uni-stats { gap: 20px !important; }
+    .education-page .phase-header { gap: 8px !important; }
+    .education-page .phase-header .education-phase-title { flex-wrap: wrap; gap: 4px 8px !important; font-size: 1.12rem !important; }
+    .education-page .phase-header .education-phase-title::before { flex-basis: 32px; }
+    .education-page .phase-header .phase-status { font-size: .58rem !important; }
+    .education-page .phase-header .phase-subject-count { font-size: .62rem !important; }
+    .education-page .phase-card[open] > .subjects-list {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        margin: 0 0 24px 40px !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .education-page .phase-toggle-icon { transition: none !important; }
+}
+
+/* Place the Unibave mark with the course metrics instead of isolating it at the hero edge. */
+.education-page .uni-section { grid-template-columns: minmax(0, 1fr) !important; }
+.education-page .uni-stats { align-items: center !important; }
+.education-page .uni-stats .education-logo-wrapper {
+    display: flex !important;
+    flex: 0 0 auto;
+    width: 100px;
+    min-width: 0;
+    justify-content: flex-start;
+    align-items: center;
+    margin-left: 4px;
+    padding: 0 0 0 22px !important;
+    border-left: 1px solid #d7d7d1;
+}
+.education-page .uni-stats .education-logo {
+    width: 100% !important;
+    max-width: 100px !important;
+    filter: none;
+    opacity: 1;
+}
+@media (max-width: 640px) {
+    .education-page .uni-stats .education-logo-wrapper { display: none !important; }
+}
+
+.education-page .phase-card { border: 0 !important; }
+.education-page .phase-header { border: 0 !important; }
+
+
+/* Editorial menu styling for the education page, consistent with the project indexes. */
+.education-page .sidebar {
+    background: #f7f7f3 !important;
+    border-right: 0 !important;
+}
+.education-page .sidebar-heading {
+    margin-bottom: 34px !important;
+    font-weight: 600 !important;
+    letter-spacing: -.065em !important;
+}
+.education-page .sidebar-nav li,
+.education-page .sidebar-nav li:last-child {
+    margin: 0 !important;
+    border: 0 !important;
+}
+.education-page .sidebar-nav li + li { margin-top: 8px !important; }
+.education-page .sidebar-nav a {
+    grid-template-columns: 30px minmax(0, 1fr) 22px !important;
+    align-items: baseline !important;
+    gap: 12px !important;
+    padding: 18px 0 !important;
+    transition: color 180ms ease, transform 180ms ease !important;
+}
+.education-page .sidebar-number {
+    font-size: .66rem !important;
+    opacity: 1 !important;
+}
+.education-page .sidebar-number::before { content: "["; }
+.education-page .sidebar-number::after { content: "]"; }
+.education-page .sidebar-nav small {
+    margin-top: 6px !important;
+    font-size: .68rem !important;
+    opacity: .62 !important;
+}
+.education-page .sidebar-nav li:nth-child(1) a:hover { color: var(--identity-blue) !important; }
+.education-page .sidebar-nav li:nth-child(2) a:hover { color: #b0d411 !important; }
+.education-page .sidebar-nav li:nth-child(3) a:hover { color: #ff2d55 !important; }
+.education-page .sidebar-nav a:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: 4px !important;
+}
+.education-page .sidebar-nav a:hover .sidebar-arrow { transform: translate(3px, -3px); }
+
+/* Stronger editorial navigation treatment for the education page. */
+.education-page .sidebar {
+    width: min(520px, 100vw) !important;
+    padding: clamp(88px, 14dvh, 120px) clamp(28px, 5vw, 56px) 56px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.education-page .sidebar-nav .section-label {
+    margin: 0 0 22px !important;
+    color: #70706b !important;
+    font-size: .65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+}
+.education-page .sidebar-heading {
+    margin: 0 0 32px !important;
+    font-size: clamp(2.5rem, 6vw, 3.2rem) !important;
+    font-weight: 600 !important;
+    line-height: .98 !important;
+    letter-spacing: -.075em !important;
+}
+.education-page .sidebar-nav ul { display: grid !important; gap: 8px !important; }
+.education-page .sidebar-nav li,
+.education-page .sidebar-nav li:last-child {
+    margin: 0 !important;
+    border: 0 !important;
+}
+.education-page .sidebar-nav a {
+    grid-template-columns: 38px minmax(0, 1fr) 24px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-inline: -12px !important;
+    padding: 15px 12px !important;
+    font-size: clamp(1.45rem, 4vw, 1.75rem) !important;
+    font-weight: 500 !important;
+    letter-spacing: -.055em !important;
+}
+.education-page .sidebar-number {
+    color: #10100e !important;
+    font-size: .68rem !important;
+    opacity: .9 !important;
+}
+.education-page .sidebar-nav small { display: none !important; }
+.education-page .sidebar-nav li:nth-child(1) a:hover { color: #4a90e2 !important; }
+.education-page .sidebar-nav li:nth-child(2) a:hover { color: #b0d411 !important; }
+.education-page .sidebar-nav li:nth-child(3) a:hover { color: #ff2d55 !important; }
+.education-page .sidebar-nav a:hover { background: transparent !important; }
+.education-page .sidebar-nav a:focus-visible { outline-offset: 2px !important; }
+.education-page .sidebar .close-menu,
+.education-page .sidebar .menu-home {
+    width: 40px !important;
+    height: 40px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
