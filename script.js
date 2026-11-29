@@ -646,16 +646,6 @@ document.querySelectorAll('.education-page .phase-card').forEach((phase, index) 
     syncExpandedState();
     phase.addEventListener('toggle', syncExpandedState);
 });
-const certificateDropdowns = [...document.querySelectorAll('.certificates-page .cert-dropdown')];
-certificateDropdowns.forEach(dropdown => {
-    dropdown.addEventListener('toggle', () => {
-        if (!dropdown.open) return;
-        certificateDropdowns.forEach(other => {
-            if (other !== dropdown) other.open = false;
-        });
-    });
-});
-
 document.querySelectorAll('.case-panel').forEach(panel => {
     const step = panel.querySelector('.case-panel-step')?.textContent.trim().match(/^(\d+)/)?.[1];
     if (!step) return;
@@ -1232,7 +1222,7 @@ if (skillIcons.length > 0) {
     const infoTrigger = document.createElement('button');
     infoTrigger.type = 'button';
     infoTrigger.className = 'case-info-trigger';
-    infoTrigger.innerHTML = 'Informações técnicas <span aria-hidden="true">↗</span>';
+    infoTrigger.innerHTML = 'Informações técnicas <span aria-hidden="true">↗︎</span>';
     const headerActions = document.createElement('div');
     headerActions.className = 'project-actions case-header-actions';
     headerActions.append(infoTrigger);
