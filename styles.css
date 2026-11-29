@@ -13024,8 +13024,8 @@ body.inner-page { padding-top: 40px !important; }
     .home-page.home-v2 .hero-carousel {
         display: block !important;
         order: -1;
-        width: min(64vw, 250px) !important;
-        max-width: 250px;
+        width: min(78vw, 310px) !important;
+        max-width: 310px;
         aspect-ratio: 1;
         margin: 0 auto;
         justify-self: center;
@@ -13069,6 +13069,7 @@ body.inner-page { padding-top: 40px !important; }
         margin: 0 auto;
         font-size: .96rem;
         line-height: 1.55;
+        text-align: justify;
     }
     .home-page.home-v2 .hero .hero-cta { display: none !important; }
     .home-page.home-v2 .mobile-social-links {
