@@ -13038,7 +13038,7 @@ body.inner-page { padding-top: 40px !important; }
     .home-page.home-v2 .hero-portrait img { transform: none !important; }
     .home-page.home-v2 .hero-copy {
         order: 1;
-        width: 100%;
+        width: min(78vw, 310px);
         padding: 0 !important;
         text-align: center;
     }
@@ -13065,7 +13065,7 @@ body.inner-page { padding-top: 40px !important; }
     .home-page.home-v2 .hero-description { display: none !important; }
     .home-page.home-v2 .mobile-hero-description {
         display: block;
-        max-width: 34ch;
+        max-width: 100%;
         margin: 0 auto;
         font-size: .96rem;
         line-height: 1.55;
