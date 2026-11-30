@@ -1305,16 +1305,6 @@ function initializeHomeContactFooter() {
     const menuLink = document.querySelector('.portfolio-navbar-contact');
     if (!footer || !content || !panel) return;
 
-    const copyrightPalette = [
-        { background: '#4A90E2', foreground: '#212427' },
-        { background: '#B0D411', foreground: '#212427' },
-        { background: '#ff2d55', foreground: '#212427' },
-        { background: '#ff6b00', foreground: '#212427' }
-    ];
-    const copyrightColors = copyrightPalette[Math.floor(Math.random() * copyrightPalette.length)];
-    footer.style.setProperty('--copyright-color', copyrightColors.background);
-    footer.style.setProperty('--copyright-ink', copyrightColors.foreground);
-
     let autoOpenTimer = 0;
     let manuallyClosed = false;
     let touchStartY = 0;
@@ -1661,3 +1651,34 @@ if (document.readyState === 'loading') {
         markCurrentSection();
     }
 })();
+function initializeMobileBackLink() {
+    const page = document.body;
+    if (!page) return;
+
+    const isProjectCase = page.classList.contains('case-page');
+    const isListingPage = page.classList.contains('projects-page')
+        || page.classList.contains('certificates-page');
+    if (!isProjectCase && !isListingPage) return;
+
+    const main = page.querySelector('main');
+    if (!main || main.querySelector('.mobile-back-link')) return;
+
+    const link = document.createElement('a');
+    link.className = 'mobile-back-link';
+    link.href = isProjectCase ? 'projetos.html' : 'index.html';
+    link.setAttribute('aria-label', 'Voltar à página anterior');
+    link.textContent = '← Voltar';
+    link.addEventListener('click', (event) => {
+        if (window.history.length > 1) {
+            event.preventDefault();
+            window.history.back();
+        }
+    });
+    main.prepend(link);
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeMobileBackLink, { once: true });
+} else {
+    initializeMobileBackLink();
+}
