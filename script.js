@@ -1,205 +1,4 @@
-/* Transi??o entre p?ginas: executada antes da primeira renderiza??o. */
-(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mobileViewport = window.matchMedia('(max-width: 768px)');
-    const key = 'portfolio-page-transition';
-    const historyKey = 'portfolio-history-source';
-    const transitionColor = '#080808';
-    let pending;
-    let historySource;
-    try {
-        pending = JSON.parse(sessionStorage.getItem(key));
-        sessionStorage.removeItem(key);
-        historySource = sessionStorage.getItem(historyKey);
-    } catch (_) { /* Navigation also works when storage is unavailable. */ }
-
-    let sourceEntry;
-    try {
-        sourceEntry = JSON.parse(historySource);
-    } catch (_) { /* Older sessions may only contain a URL. */ }
-    const historyIndex = Number.isInteger(history.state?.portfolioIndex)
-        ? history.state.portfolioIndex
-        : (pending?.historyIndex ?? (sourceEntry?.index ?? -1) + 1);
-    history.replaceState({ ...history.state, portfolioIndex: historyIndex }, '', location.href);
-
-    const ns = 'http://www.w3.org/2000/svg';
-    const overlay = document.createElementNS(ns, 'svg');
-    overlay.setAttribute('viewBox', '0 0 1316 664');
-    overlay.setAttribute('preserveAspectRatio', 'none');
-    overlay.setAttribute('aria-hidden', 'true');
-    overlay.classList.add('page-transition');
-    const shape = document.createElementNS(ns, 'path');
-    // One fixed curve; the dash direction follows the navigation hierarchy.
-    shape.setAttribute('d', 'M13.4746 291.27 C13.4746 291.27 100.646 -18.6724 255.617 16.8418 C410.588 52.356 61.0296 431.197 233.017 546.326 C431.659 679.299 444.494 21.0125 652.73 100.784 C860.967 180.556 468.663 430.709 617.216 546.326 C765.769 661.944 819.097 48.2722 988.501 120.156 C1174.21 198.957 809.424 543.841 988.501 636.726 C1189.37 740.915 1301.67 149.213 1301.67 149.213');
-    shape.setAttribute('fill', 'none');
-    shape.setAttribute('stroke-width', '2');
-    shape.setAttribute('stroke-linecap', 'round');
-    shape.setAttribute('stroke-linejoin', 'round');
-    // Overscan keeps the stroke clear of the viewport edges.
-    shape.setAttribute('transform', 'translate(-131.6 -66.4) scale(1.2)');
-    overlay.appendChild(shape);
-    document.documentElement.appendChild(overlay);
-    let busy = false;
-    let frame;
-    let direction = 1;
-    const desktopPath = shape.getAttribute('d');
-    const desktopTransform = shape.getAttribute('transform');
-    let length;
-
-    function configurePath() {
-        const mobile = mobileViewport.matches;
-        overlay.setAttribute('viewBox', mobile ? '0 0 664 1316' : '0 0 1316 664');
-        // On phones the stroke travels down the screen, from top-left to bottom-right.
-        shape.setAttribute('d', mobile
-            ? 'M-60 -60 C-20 120 570 20 540 230 C510 440 40 190 90 460 C140 730 610 430 570 750 C530 1070 100 730 170 1050 C220 1270 600 1110 724 1376'
-            : desktopPath);
-        if (mobile) shape.removeAttribute('transform');
-        else shape.setAttribute('transform', desktopTransform);
-        length = shape.getTotalLength();
-        shape.setAttribute('stroke-dasharray', length + ' ' + length);
-    }
-
-    configurePath();
-    mobileViewport.addEventListener('change', () => {
-        if (!busy) {
-            configurePath();
-            reset();
-        }
-    });
-
-    function pageDepth(url) {
-        const filename = url.pathname.split('/').pop();
-        if (!filename || filename === 'index.html') return 0;
-        if (/^projeto[-_]/.test(filename)) return 2;
-        return 1;
-    }
-
-    function isHomePage() {
-        const filename = location.pathname.split('/').pop();
-        return !filename || filename === 'index.html';
-    }
-
-    function navigationDirection(url) {
-        // Breadcrumb ancestors always mean a return, even when skipping a level.
-        const ancestors = document.querySelectorAll('.breadcrumb a[href]');
-        if (Array.from(ancestors).some((link) => new URL(link.href).pathname === url.pathname)) return -1;
-        return pageDepth(url) < pageDepth(new URL(location.href)) ? -1 : 1;
-    }
-
-    function reset() {
-        cancelAnimationFrame(frame);
-        overlay.classList.remove('is-active');
-        configurePath();
-        shape.setAttribute('stroke-dashoffset', String(length));
-        shape.setAttribute('stroke-width', '2');
-        busy = false;
-    }
-
-    function draw(revealing, progress) {
-        // Native equivalent of drawing 0% -> 100%, then erasing to 100% 100%.
-        const coverage = revealing ? 1 - progress : progress;
-        shape.setAttribute('stroke-dashoffset', String(direction * (revealing ? -length * progress : length * (1 - progress))));
-        // Fully cover the corners before navigating to the next document.
-        shape.setAttribute('stroke-width', String(2 + 718 * coverage));
-    }
-
-    function animate(revealing, done) {
-        const start = performance.now();
-        function tick(now) {
-            const progress = Math.min((now - start) / 1000, 1);
-            // A gentle cosine curve avoids rushing through the middle of the path.
-            const eased = (1 - Math.cos(progress * Math.PI)) / 2;
-            draw(revealing, eased);
-            if (progress < 1) frame = requestAnimationFrame(tick);
-            else done();
-        }
-        frame = requestAnimationFrame(tick);
-    }
-
-    const arriving = pending && pending.fromHome && pending.url === location.href && Date.now() - pending.time < 15000;
-    if (arriving && !reducedMotion.matches) {
-        direction = pending.direction === -1 ? -1 : 1;
-        shape.setAttribute('stroke', transitionColor);
-        draw(true, 0);
-        overlay.classList.add('is-active');
-        busy = true;
-        const reveal = () => {
-            requestAnimationFrame(() => animate(true, reset));
-        };
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', reveal, { once: true });
-        } else {
-            reveal();
-        }
-    }
-
-    document.addEventListener('click', (event) => {
-        const link = event.target.closest && event.target.closest('a[href]');
-        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedMotion.matches) return;
-        if (link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-        const url = new URL(link.href, location.href);
-        if (!['http:', 'https:', 'file:'].includes(url.protocol)) return;
-        // Todos os links de navegação acionados na index usam a transição,
-        // sem restringir por nome de arquivo ou domínio de destino.
-        if (!isHomePage()) return;
-        if (url.pathname === location.pathname && url.search === location.search) return;
-        if (url.origin === location.origin && !url.pathname.endsWith('.html') && !url.pathname.endsWith('/')) return;
-        event.preventDefault();
-        if (busy) return;
-        configurePath();
-        busy = true;
-        direction = navigationDirection(url);
-        const color = transitionColor;
-        shape.setAttribute('stroke', color);
-        draw(false, 0);
-        overlay.classList.add('is-active');
-        animate(false, () => {
-            try {
-                sessionStorage.setItem(key, JSON.stringify({ url: url.href, color, direction, historyIndex: historyIndex + 1, fromHome: true, time: Date.now() }));
-            } catch (_) { /* The outgoing animation still works without storage. */ }
-            location.assign(url.href);
-        });
-    });
-    function animateHistoryNavigation(source) {
-        reset();
-        if (reducedMotion.matches) return;
-        const destination = new URL(location.href);
-        let entry;
-        try {
-            entry = JSON.parse(source);
-        } catch (_) { /* Fall back to the page hierarchy for older sessions. */ }
-        const activation = window.navigation?.activation;
-        const fromIndex = activation?.from?.index;
-        const toIndex = activation?.entry?.index;
-        if (activation?.navigationType === 'traverse' && fromIndex >= 0 && toIndex >= 0 && fromIndex !== toIndex) {
-            direction = toIndex < fromIndex ? -1 : 1;
-        } else if (Number.isInteger(entry?.index) && historyIndex !== entry.index) {
-            direction = historyIndex < entry.index ? -1 : 1;
-        } else {
-            const sourceUrl = entry?.url || source;
-            direction = sourceUrl && pageDepth(destination) < pageDepth(new URL(sourceUrl)) ? -1 : 1;
-        }
-        shape.setAttribute('stroke', transitionColor);
-        draw(false, 0);
-        overlay.classList.add('is-active');
-        busy = true;
-        animate(false, () => animate(true, reset));
-    }
-
-    // Remember the page being left, including native Back and Forward navigation.
-    window.addEventListener('pagehide', () => {
-        try {
-            sessionStorage.setItem(historyKey, JSON.stringify({ url: location.href, index: historyIndex }));
-        } catch (_) { /* History remains usable without storage. */ }
-    });
-    window.addEventListener('pageshow', (event) => {
-        // A página pode voltar do BFCache com o SVG ainda cobrindo a tela,
-        // pois a navegação de saída só acontece depois da animação terminar.
-        if (event.persisted && !arriving) reset();
-    });
-})();
-
-/* Intera??es inicializadas ap?s o HTML estar dispon?vel. */
+/* Certificate index interactions. */
 function initializeCertificateSkillsCloud() {
     const page = document.querySelector('.certificates-page');
     const section = page?.querySelector('.cert-skills-cloud-section');
@@ -463,179 +262,131 @@ function initializeCertificatePopover() {
 
     const popover = document.createElement('aside');
     popover.className = 'cert-hover-popover';
-    popover.setAttribute('aria-live', 'polite');
+    popover.setAttribute('role', 'region');
+    popover.setAttribute('aria-label', 'Visualização do certificado');
     popover.hidden = true;
     document.body.append(popover);
 
+    let activeTrigger = null;
     let closeTimer;
-    let activeRow = null;
-
     const close = () => {
+        window.clearTimeout(closeTimer);
         popover.hidden = true;
-        activeRow?.removeAttribute('aria-describedby');
-        activeRow = null;
+        activeTrigger?.setAttribute('aria-expanded', 'false');
+        activeTrigger?.removeAttribute('aria-describedby');
+        activeTrigger = null;
     };
     const scheduleClose = () => {
         window.clearTimeout(closeTimer);
         closeTimer = window.setTimeout(() => {
-            if (!popover.matches(':hover') && !popover.contains(document.activeElement) && !activeRow?.matches(':hover, :focus-within')) close();
-        }, 120);
+            if (!popover.matches(':hover') && !popover.contains(document.activeElement) && !activeTrigger?.matches(':hover, :focus')) close();
+        }, 140);
     };
-    const show = row => {
-        window.clearTimeout(closeTimer);
-        const title = row.querySelector(':scope > .col:first-child strong')?.textContent.trim();
-        const institution = row.querySelector(':scope > .col:nth-child(2) img')?.alt?.trim();
-        const description = row.querySelector(':scope > .col:nth-child(4) .cert-description')?.cloneNode(true);
-        const certificate = row.querySelector(':scope > .col:nth-child(3) .cert-link');
-        if (!title) return;
-
-        if (activeRow && activeRow !== row) activeRow.removeAttribute('aria-describedby');
-        activeRow = row;
-        popover.replaceChildren();
-        if (institution) {
-            const label = document.createElement('p');
-            label.className = 'cert-hover-institution';
-            label.textContent = institution;
-            popover.append(label);
-        }
-        const heading = document.createElement('h3');
-        heading.textContent = title;
-        popover.append(heading);
-        if (description) {
-            description.className = 'cert-hover-description';
-            popover.append(description);
-        }
-        if (certificate) {
-            const link = document.createElement('a');
-            link.className = 'cert-hover-link';
-            link.href = certificate.href;
-            link.target = certificate.target || '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = 'Acessar certificado';
-            popover.append(link);
-        }
-
-        popover.hidden = false;
-        popover.id = 'cert-hover-popover';
-        row.setAttribute('aria-describedby', popover.id);
-        const bounds = row.getBoundingClientRect();
-        const railBounds = rail.getBoundingClientRect();
-        const leftOfList = railBounds.left - width - 18;
-        const rightOfList = railBounds.right + 18;
-        const left = leftOfList >= 16
-            ? leftOfList
-            : rightOfList + width <= window.innerWidth - 16
-                ? rightOfList
-                : 16;
-        const popoverHeight = popover.getBoundingClientRect().height;
-        const top = Math.max(16, Math.min(bounds.top + 8, window.innerHeight - popoverHeight - 16));
-        popover.style.left = `${left}px`;
+    const position = trigger => {
+        const bounds = trigger.getBoundingClientRect();
+        const width = window.innerWidth <= 700
+            ? window.innerWidth - 24
+            : Math.min(640, Math.max(420, window.innerWidth * 0.44));
+        popover.style.width = `${width}px`;
+        const height = popover.getBoundingClientRect().height;
+        const top = Math.max(16, Math.min(bounds.top + (bounds.height - height) / 2, window.innerHeight - height - 16));
+        popover.style.left = `${Math.max(12, window.innerWidth - width - 20)}px`;
         popover.style.top = `${top}px`;
     };
+    const show = (row, trigger) => {
+        window.clearTimeout(closeTimer);
+        if (activeTrigger === trigger && !popover.hidden) return position(trigger);
+        const certificate = row.querySelector(':scope > .col:nth-child(3) .cert-link');
+        if (!certificate) return;
 
-    rail.querySelectorAll('.certificate-row:not(.header)').forEach(row => {
+        activeTrigger?.setAttribute('aria-expanded', 'false');
+        activeTrigger?.removeAttribute('aria-describedby');
+        activeTrigger = trigger;
+        popover.replaceChildren();
+        const certificateUrl = new URL(certificate.href, window.location.href);
+        const isImage = /\.(png|jpe?g|webp|gif|svg)$/i.test(certificateUrl.pathname);
+        const viewer = document.createElement(isImage ? 'img' : 'iframe');
+        viewer.className = 'cert-hover-viewer';
+        viewer.src = certificate.href;
+        if (isImage) viewer.alt = 'Certificado';
+        else {
+            viewer.title = 'Visualização do certificado';
+            viewer.setAttribute('scrolling', 'yes');
+        }
+        popover.append(viewer);
+        popover.hidden = false;
+        popover.id = 'cert-hover-popover';
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.setAttribute('aria-describedby', popover.id);
+        position(trigger);
+    };
+
+    const hoverColors = ['#4A90E2', '#b0d411', '#ff2d55', '#ff6b00'];
+    rail.querySelectorAll('.certificate-row:not(.header)').forEach((row, index) => {
+        row.dataset.certificateNumber = String(index + 1).padStart(2, '0');
+        row.style.setProperty('--cert-row-hover-color', hoverColors[index % hoverColors.length]);
         const title = row.querySelector(':scope > .col:first-child strong');
-        if (title && !title.dataset.lettersWrapped) {
+        if (!title) return;
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'certificate-title-trigger';
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-label', `Abrir certificado: ${title.textContent.trim()}`);
+        trigger.setAttribute('aria-controls', 'cert-hover-popover');
+        title.replaceWith(trigger);
+        trigger.append(title);
+        trigger.addEventListener('pointerenter', () => show(row, trigger));
+        trigger.addEventListener('pointerleave', scheduleClose);
+        trigger.addEventListener('focusin', () => show(row, trigger));
+        trigger.addEventListener('focusout', scheduleClose);
+        trigger.addEventListener('click', () => {
+            const certificate = row.querySelector(':scope > .col:nth-child(3) .cert-link');
+            if (certificate) window.open(certificate.href, '_blank', 'noopener,noreferrer');
+        });
+
+        if (!trigger.dataset.lettersWrapped) {
             const letters = document.createDocumentFragment();
-            [...title.textContent].forEach((character, index) => {
+            [...title.textContent].forEach((character, letterIndex) => {
                 if (character === ' ') {
                     letters.append(document.createTextNode(' '));
                     return;
                 }
                 const letter = document.createElement('span');
                 letter.className = 'cert-title-letter';
-                letter.style.setProperty('--letter-delay', `${index * 10}ms`);
+                letter.style.setProperty('--letter-delay', `${letterIndex * 12}ms`);
                 letter.textContent = character;
                 letters.append(letter);
             });
             title.replaceChildren(letters);
-            title.dataset.lettersWrapped = 'true';
+            trigger.dataset.lettersWrapped = 'true';
         }
-        row.addEventListener('pointerenter', () => show(row));
-        row.addEventListener('pointerleave', scheduleClose);
-        row.addEventListener('focusin', () => show(row));
-        row.addEventListener('focusout', scheduleClose);
+        trigger.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !popover.hidden) {
+                close();
+                trigger.focus();
+            }
+        });
     });
     popover.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
     popover.addEventListener('pointerleave', scheduleClose);
+    popover.addEventListener('focusin', () => window.clearTimeout(closeTimer));
     popover.addEventListener('focusout', scheduleClose);
-    rail.addEventListener('scroll', () => {
-        if (activeRow && !activeRow.matches(':hover, :focus-within')) close();
-        else if (activeRow) show(activeRow);
-    }, { passive: true });
-    window.addEventListener('resize', () => activeRow && show(activeRow), { passive: true });
-}
-
-function initializeCertificateDetailsDropdowns() {
-    const page = document.querySelector('.certificates-page');
-    const rail = page?.querySelector('.cert-list-rail');
-    if (!page || !rail || rail.dataset.detailsDropdownsInitialized) return;
-    rail.dataset.detailsDropdownsInitialized = 'true';
-
-    const identityHoverColors = ['#4A90E2', '#b0d411', '#ff2d55', '#ff6b00'];
-    rail.querySelectorAll('.certificate-row:not(.header)').forEach((row, index) => {
-        const hoverColor = identityHoverColors[index % identityHoverColors.length];
-        row.style.setProperty('--cert-row-hover-color', hoverColor);
-        const titleColumn = row.querySelector(':scope > .col:first-child');
-        const title = titleColumn?.querySelector('strong');
-        if (!titleColumn || !title) return;
-
-        const panel = document.createElement('div');
-        panel.className = 'certificate-details-dropdown';
-        panel.id = `certificate-details-${index + 1}`;
-        panel.hidden = true;
-
-        const institution = row.querySelector(':scope > .col:nth-child(2) img')?.alt?.trim();
-        const description = row.querySelector(':scope > .col:nth-child(4) .cert-description');
-        const certificateLink = row.querySelector(':scope > .col:nth-child(3) .cert-link');
-        if (institution) {
-            const institutionLabel = document.createElement('p');
-            institutionLabel.className = 'certificate-details-institution';
-            institutionLabel.textContent = institution;
-            panel.append(institutionLabel);
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+            const trigger = activeTrigger;
+            close();
+            trigger?.focus();
         }
-        if (description) panel.append(description.cloneNode(true));
-        if (certificateLink) {
-            const link = certificateLink.cloneNode(true);
-            link.className = 'certificate-details-link';
-            link.textContent = 'Acessar certificado';
-            panel.append(link);
-        }
-
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'certificate-details-toggle';
-        toggle.textContent = '>';
-        toggle.setAttribute('aria-label', `Ver informações de ${title.textContent.trim()}`);
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-controls', panel.id);
-        titleColumn.append(toggle);
-        row.after(panel);
-
-        toggle.addEventListener('click', () => {
-            const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
-            toggle.setAttribute('aria-expanded', String(isOpen));
-            toggle.textContent = '>';
-            toggle.setAttribute('aria-label', `${isOpen ? 'Ocultar' : 'Ver'} informações de ${title.textContent.trim()}`);
-            panel.hidden = !isOpen;
-        });
-        row.addEventListener('click', event => {
-            if (event.target.closest('a, button')) return;
-            const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
-            toggle.setAttribute('aria-expanded', String(isOpen));
-            panel.hidden = !isOpen;
-        });
-        row.addEventListener('keydown', event => {
-            if (event.target !== row || !['Enter', ' '].includes(event.key)) return;
-            event.preventDefault();
-            toggle.click();
-        });
     });
+    window.addEventListener('resize', () => activeTrigger && position(activeTrigger), { passive: true });
+    window.addEventListener('scroll', () => activeTrigger && position(activeTrigger), { passive: true, capture: true });
 }
-
 function initializePortfolio() {
 initializeCertificateSkillsCloud();
-initializeCertificateDetailsDropdowns();
+initializeCertificatePopover();
+initializeHomeCertificateDisclosure();
+initializeHomeContactFooter();
 document.querySelectorAll('.education-page .phase-card').forEach((phase, index) => {
     const summary = phase.querySelector(':scope > .phase-header');
     const panel = phase.querySelector(':scope > .subjects-list');
@@ -1457,59 +1208,6 @@ if (skillIcons.length > 0) {
     dialog.addEventListener('close', () => activeTrigger?.focus({ preventScroll: true }));
 })();
 
-/* Mobile certificate rows link to the complete certificates page. */
-(() => {
-    const links = document.querySelectorAll('a[href*="assets/certificados/"]');
-    if (!links.length) return;
-    const dialog = document.createElement('dialog');
-    dialog.className = 'case-image-dialog certificate-dialog';
-    dialog.setAttribute('aria-label', 'Certificado');
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'case-image-dialog-close';
-    close.textContent = 'Fechar ×';
-    close.autofocus = true;
-    const content = document.createElement('div');
-    dialog.append(close, content);
-    document.body.append(dialog);
-    let activeLink;
-    links.forEach(link => {
-        link.removeAttribute('target');
-        link.setAttribute('aria-haspopup', 'dialog');
-        link.addEventListener('click', event => {
-            event.preventDefault();
-            activeLink = link;
-            const pdf = new URL(link.href).pathname.toLowerCase().endsWith('.pdf');
-            const preview = document.createElement(pdf ? 'iframe' : 'img');
-            if (pdf) preview.title = 'Visualização do certificado';
-            else preview.alt = 'Certificado';
-            preview.src = link.href;
-            content.replaceChildren(preview);
-            dialog.showModal();
-            dialog.scrollTop = 0;
-        });
-    });
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => {
-        const bounds = dialog.getBoundingClientRect();
-        if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-        content.replaceChildren();
-        activeLink?.focus({ preventScroll: true });
-    });
-})();
-
-document.querySelectorAll('.home-page .certificates-list .certificate-row:not(.header)').forEach(row => {
-    const link = document.createElement('a');
-    link.className = 'cert-mobile-row-link';
-    link.href = 'certificacoes.html';
-    const title = row.querySelector('.cert-main-title')?.textContent.trim() || 'Certificados';
-    link.setAttribute('aria-label', `${title}: ver na página de certificações`);
-    row.append(link);
-});
-
 /* início de botão voltar ao topo */
 (() => {
     const button = document.createElement('button');
@@ -1551,6 +1249,183 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializePortfolio, { once: true });
 } else {
     initializePortfolio();
+}
+
+/* Home page interactions. */
+function initializeHomeCertificateDisclosure() {
+    document.querySelectorAll('.home-v2 .certificates-list .certificate-row:not(.header)').forEach(row => {
+        const category = row.querySelector('.cert-area');
+        const skills = row.querySelector('.cert-skills');
+        if (category && skills) {
+            const categoryTag = document.createElement('span');
+            categoryTag.textContent = category.textContent.trim();
+            skills.prepend(categoryTag);
+            const categoryColumn = category.parentElement;
+            category.remove();
+            if (categoryColumn && !categoryColumn.textContent.trim() && !categoryColumn.children.length) categoryColumn.remove();
+        }
+
+        const item = document.createElement('details');
+        item.className = 'home-certificate-item';
+        const summary = document.createElement('summary');
+        const title = row.querySelector('.cert-main-title');
+        const titleColumn = title?.parentElement;
+        const summaryTitle = document.createElement('span');
+        summaryTitle.className = 'cert-main-title';
+        if (title) {
+            while (title.firstChild) summaryTitle.append(title.firstChild);
+            title.remove();
+        }
+        if (titleColumn && titleColumn.children.length === 0 && !titleColumn.textContent.trim()) titleColumn.remove();
+
+        const icon = document.createElement('span');
+        icon.className = 'home-certificate-toggle';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '+';
+        summary.append(summaryTitle, icon);
+
+        const description = row.querySelector('.cert-mobile-description');
+        if (description) {
+            description.classList.add('home-certificate-summary-description');
+            summary.append(description);
+        }
+
+        const content = document.createElement('div');
+        content.className = 'home-certificate-details';
+        [...row.children].forEach(column => content.append(column));
+        item.append(summary, content);
+        row.replaceWith(item);
+    });
+}
+
+function initializeHomeContactFooter() {
+    const footer = document.querySelector('.home-v2 .contact-footer');
+    const content = footer?.querySelector('.footer-content');
+    const panel = footer?.querySelector('.footer-container');
+    const menuLink = document.querySelector('.portfolio-navbar-contact');
+    if (!footer || !content || !panel) return;
+
+    const copyrightPalette = [
+        { background: '#4A90E2', foreground: '#212427' },
+        { background: '#B0D411', foreground: '#212427' },
+        { background: '#ff2d55', foreground: '#212427' },
+        { background: '#ff6b00', foreground: '#212427' }
+    ];
+    const copyrightColors = copyrightPalette[Math.floor(Math.random() * copyrightPalette.length)];
+    footer.style.setProperty('--copyright-color', copyrightColors.background);
+    footer.style.setProperty('--copyright-ink', copyrightColors.foreground);
+
+    let autoOpenTimer = 0;
+    let manuallyClosed = false;
+    let touchStartY = 0;
+
+    const expand = ({ focus = false } = {}) => {
+        if (footer.classList.contains('is-expanded')) return;
+        footer.style.setProperty('--contact-open-color', '#F7F7F3');
+        footer.style.setProperty('--contact-open-ink', '#212427');
+        footer.classList.add('is-visible', 'is-expanded');
+        document.documentElement.classList.add('contact-screen-open');
+        document.body.classList.add('contact-screen-open');
+        content.setAttribute('aria-hidden', 'false');
+        content.inert = false;
+        menuLink?.setAttribute('aria-expanded', 'true');
+        if (focus) content.querySelector('#contact-name')?.focus({ preventScroll: true });
+    };
+
+    const collapse = (byUser = false) => {
+        if (!footer.classList.contains('is-expanded')) return;
+        if (!byUser && content.contains(document.activeElement)) return;
+        if (byUser) manuallyClosed = true;
+        const restoreFocus = byUser && content.contains(document.activeElement);
+        footer.classList.remove('is-expanded');
+        document.documentElement.classList.remove('contact-screen-open');
+        document.body.classList.remove('contact-screen-open');
+        content.setAttribute('aria-hidden', 'true');
+        content.inert = true;
+        menuLink?.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) footer.focus({ preventScroll: true });
+    };
+
+    if (menuLink) {
+        menuLink.setAttribute('aria-controls', 'contato-content');
+        menuLink.setAttribute('aria-expanded', 'false');
+        menuLink.addEventListener('click', event => {
+            event.preventDefault();
+            manuallyClosed = false;
+            footer.scrollIntoView({
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                block: 'end'
+            });
+            if (footer.classList.contains('is-expanded')) return;
+            let opened = false;
+            const openAfterScroll = () => {
+                if (opened) return;
+                opened = true;
+                clearTimeout(fallback);
+                expand({ focus: true });
+            };
+            const fallback = setTimeout(openAfterScroll, 900);
+            window.addEventListener('scrollend', openAfterScroll, { once: true });
+        });
+    }
+
+    panel.addEventListener('wheel', event => {
+        if (event.deltaY < 0 && panel.scrollTop <= 0) collapse(true);
+    }, { passive: true });
+    panel.addEventListener('touchstart', event => {
+        touchStartY = event.touches[0]?.clientY ?? 0;
+    }, { passive: true });
+    panel.addEventListener('touchend', event => {
+        const touchEndY = event.changedTouches[0]?.clientY ?? touchStartY;
+        if (touchEndY - touchStartY > 60 && panel.scrollTop <= 0) collapse(true);
+    }, { passive: true });
+    document.addEventListener('keydown', event => {
+        if (!footer.classList.contains('is-expanded')) return;
+        if (event.key === 'Escape') {
+            collapse(true);
+            return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = [...content.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled])')]
+            .filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+            event.preventDefault();
+            content.focus();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !content.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !content.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.target !== footer) continue;
+            if (entry.intersectionRatio >= 0.1) footer.classList.add('is-visible');
+            if (entry.intersectionRatio >= 0.92 && !manuallyClosed && !footer.classList.contains('is-expanded') && !autoOpenTimer) {
+                autoOpenTimer = setTimeout(() => {
+                    autoOpenTimer = 0;
+                    if (footer.classList.contains('is-visible')) expand();
+                }, 50);
+            }
+            if (entry.intersectionRatio < 0.92 && autoOpenTimer) {
+                clearTimeout(autoOpenTimer);
+                autoOpenTimer = 0;
+            }
+            if (entry.intersectionRatio < 0.05) {
+                manuallyClosed = false;
+                collapse();
+                footer.classList.remove('is-visible');
+            }
+        }
+    }, { threshold: [0, 0.05, 0.1, 0.92, 1] });
+    observer.observe(footer);
 }
 
 function initializeProjectEditorialIndex() {
@@ -1740,3 +1615,49 @@ if (document.readyState === 'loading') {
 } else {
     initializeCertificateLogoCarousel();
 }
+
+(() => {
+    const hideNavigationAtContact = () => {
+        const navigation = document.querySelector('.portfolio-navbar');
+        const contactFooter = document.querySelector('.contact-footer');
+        if (!navigation || !contactFooter || !('IntersectionObserver' in window)) return;
+
+        const observer = new IntersectionObserver(([entry]) => {
+            document.body.classList.toggle('contact-footer-in-view', entry.isIntersecting);
+        }, { threshold: 0 });
+        observer.observe(contactFooter);
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideNavigationAtContact, { once: true });
+    } else {
+        hideNavigationAtContact();
+    }
+})();
+
+(() => {
+    const markCurrentSection = () => {
+        const pathname = location.pathname.toLowerCase();
+        const filename = pathname.split('/').filter(Boolean).pop() || 'index.html';
+        let destination = null;
+
+        if (pathname.endsWith('/') || filename === 'index.html') destination = 'index.html';
+        else if (filename === 'projetos.html' || /^projeto[-_]/.test(filename)) destination = 'projetos.html';
+        else if (filename === 'certificacoes.html') destination = 'certificacoes.html';
+
+        if (!destination) return;
+        const links = document.querySelectorAll('.portfolio-navbar-links a');
+        links.forEach(link => {
+            if (!link.classList.contains('portfolio-navbar-contact')
+                && new URL(link.href, location.href).pathname.toLowerCase().endsWith(`/${destination}`)) {
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', markCurrentSection, { once: true });
+    } else {
+        markCurrentSection();
+    }
+})();
