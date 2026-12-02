@@ -13,14 +13,13 @@
         :root { color-scheme: light; --paper:#F0EEE9; --ink:#202020; --muted:#62645f; --line:#a9aaa3; --accent:#C0E6BA; }
         * { box-sizing:border-box; }
         body { margin:0; background:#e9eae5; color:var(--ink); font-family:'Raleway',Arial,sans-serif; }
-        .preview-tools { display:flex; justify-content:space-between; align-items:center; width:min(100% - 32px, 900px); margin:20px auto 14px; }
+        .preview-tools { display:flex; justify-content:space-between; align-items:center; width:min(100% - 32px, 794px); margin:20px auto 14px; }
         .preview-tools a,.preview-tools button { border:1px solid var(--ink); border-radius:999px; padding:9px 15px; background:var(--paper); color:var(--ink); font:600 12px/1.2 'Manrope',Arial,sans-serif; text-decoration:none; cursor:pointer; }
         .preview-tools button { background:var(--ink); color:#fff; }
         .resume-sheet { display:flex; flex-direction:column; width:min(100% - 32px, 794px); min-height:1123px; margin:0 auto 24px; padding:58px 62px; background:var(--paper); box-shadow:0 10px 36px rgb(0 0 0 / 12%); }
         .resume-header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-bottom:27px; border-bottom:2px solid var(--ink); }
         h1 { max-width:540px; margin:0; font:700 clamp(38px,6vw,62px)/.92 'Manrope',Arial,sans-serif; letter-spacing:-.075em; }
         .resume-role { margin:14px 0 0; font:600 15px/1.4 'Manrope',Arial,sans-serif; letter-spacing:.03em; }
-        .resume-mark { flex:0 0 58px; width:58px; height:58px; border-radius:50%; background:var(--accent); }
         .contact-row { display:flex; flex-wrap:wrap; gap:8px 16px; padding:16px 0 22px; border-bottom:1px solid var(--line); font:500 11.5px/1.55 'Manrope',Arial,sans-serif; }
         .contact-row a { color:inherit; text-decoration:none; }
         .contact-row a:hover { text-decoration:underline; text-underline-offset:2px; }
@@ -41,7 +40,6 @@
         @media (max-width:650px) {
             .resume-sheet { min-height:0; padding:32px 24px; }
             .resume-header { gap:12px; }
-            .resume-mark { flex-basis:42px; width:42px; height:42px; }
             .resume-columns { grid-template-columns:1fr; gap:0; }
             .education-line { flex-direction:column; gap:0; }
         }
@@ -78,7 +76,6 @@
                 <h1>João Luís Dutra</h1>
                 <p class="resume-role">Designer de interfaces · Web Designer · Desenvolvedor Front-End</p>
             </div>
-            <span class="resume-mark" aria-hidden="true"></span>
         </header>
 
         <div class="contact-row" aria-label="Contato e perfis">

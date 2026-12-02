@@ -84,7 +84,7 @@ html[data-background-theme] body.case-page.inner-page {
 .background-theme-swatch::after {
     position: absolute;
     content: '';
-    inset: 1.5px;
+    inset: 1px;
     background: var(--page-background);
     clip-path: polygon(50% 0%, 62% 34%, 98% 35%, 69% 57%, 80% 94%, 50% 72%, 20% 94%, 31% 57%, 2% 35%, 38% 34%);
     transition: background-color 160ms ease;
@@ -125,9 +125,21 @@ html[data-background-theme] body.case-page.inner-page {
     border: 0;
     background: transparent;
     color: var(--theme-foreground, #202020);
-    font: 400 32px/1 Manrope, Arial, sans-serif;
+    font-size: 0;
     cursor: pointer;
 }
+
+.background-theme-arrow::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.background-theme-arrow-next::before { transform: rotate(180deg); }
 
 .background-theme-arrow-previous { grid-column: 1; }
 .background-theme-arrow-next { grid-column: 3; }
