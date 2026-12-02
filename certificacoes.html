@@ -8,9 +8,9 @@
     <link rel="icon" type="image/png" href="assets/icon-aba-navegador.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=centralized-assets-20261130-8">
-    <script src="script.js?v=centralized-assets-20261130-8"></script>
-    <meta property="og:type" content="website">
+<link rel="stylesheet" href="typography.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap">
+<meta property="og:type" content="website">
     <meta property="og:site_name" content="Portfólio Digital | João Luís Dutra">
     <meta property="og:title" content="Certificações - João Luís Dutra">
     <meta property="og:description" content="Formação complementar de João Luís Dutra em tecnologia, design e experiência do usuário, com cursos, eventos e publicações.">
@@ -22,60 +22,90 @@
     <meta name="twitter:image" content="https://joaoluisdutra.github.io/portfolio/assets/thumb-share.png">
     <meta name="description" content="Formação complementar de João Luís Dutra em tecnologia, design e experiência do usuário, com cursos, eventos e publicações.">
     <link rel="canonical" href="https://joaoluisdutra.github.io/portfolio/certificacoes.html">
+    <style>
+        :root { --paper:#F7F7F3; --ink:#202020; --rule:rgba(32,32,32,.45); --blue:#4a90e2; }
+        * { box-sizing:border-box; }
+        body.cert-editorial-page { margin:0; color:var(--ink); background:var(--paper); font-family:var(--type2-family); }
+        .cert-editorial-back-header {
+            display:flex; align-items:center; width:calc(100% - 52px); height:48px; margin:0 26px;
+            border-bottom:1px solid var(--ink);
+        }
+        .cert-editorial-back {
+            display:inline-flex; align-items:center; gap:7px; color:var(--ink);
+            font:var(--type3-weight) var(--type3-size)/var(--type3-line-height) var(--type3-family);
+            letter-spacing:.04em; text-decoration:none;
+        }
+        .cert-editorial-back-arrow { width:17px; height:17px; }
+        .cert-editorial-back-arrow path { fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+        .cert-editorial-back:hover,.cert-editorial-back:focus-visible { color:var(--blue); }
+        .cert-editorial-panorama {
+            display:grid; grid-template-columns:.95fr 1.35fr 1.45fr;
+            width:100%; height:clamp(220px,33vw,460px); margin-top:clamp(56px,6vw,88px); overflow:hidden;
+        }
+        .cert-editorial-panorama img,.cert-editorial-panorama video {
+            display:block; width:100%; height:100%; min-width:0; object-fit:cover;
+        }
+        .cert-page-container { width:100%; max-width:1800px; margin:0 auto; padding:44px 22px 70px; }
+        .cert-page-header { display:flex; justify-content:space-between; align-items:end; gap:32px; margin:0 0 52px; }
+        .cert-page-intro { max-width:820px; }
+        .cert-page-header .title { margin:0; color:var(--ink); font-family:var(--type4-family); font-size:var(--type4-size); font-weight:var(--type4-weight); line-height:var(--type4-line-height); letter-spacing:var(--type4-letter-spacing); }
+        .cert-skills-cloud-section { display:none !important; }
+        .cert-list-rail { width:100%; }
+        .category-group { margin:0 0 56px; }
+        .category-title { margin:0 0 9px; padding:0 0 9px; border-bottom:1px solid var(--ink); font:600 13px/1.3 var(--type3-family); letter-spacing:.04em; text-transform:uppercase; }
+        .certificates-list { display:block; width:100%; border:0; }
+        .certificate-row.header { display:none !important; }
+        .certificates-list { display:block; }
+        .cert-editorial-columns,.cert-editorial-row {
+            display:grid; grid-template-columns:minmax(90px,.55fr) minmax(160px,1.15fr) minmax(0,2.3fr);
+            column-gap:22px; align-items:center; width:100%;
+        }
+        .cert-editorial-columns { padding:0 0 8px; border-bottom:1px solid var(--ink); font:var(--type3-weight) 11px/1.3 var(--type3-family); }
+        .cert-editorial-row {
+            position:relative; min-height:54px; padding:10px 0;
+            border:0; border-bottom:1px solid var(--rule); background:transparent;
+            text-align:left; cursor:pointer;
+        }
+        .cert-editorial-row > span { min-width:0; }
+        .cert-editorial-date { font:var(--type4-weight) 19px/1.1 var(--type4-family); font-variant-numeric:tabular-nums; }
+        .cert-editorial-institution { font:var(--type2-weight) 15px/1.35 var(--type2-family); }
+        .cert-editorial-course { font:var(--type2-weight) 17px/1.3 var(--type2-family); }
+        .cert-editorial-course-link { color:inherit; text-decoration:none; }
+        .cert-editorial-course-link:hover,.cert-editorial-course-link:focus-visible { text-decoration:underline; text-underline-offset:3px; }
+        .cert-editorial-copyright { padding:14px 22px; border-top:1px solid var(--ink); background:var(--paper); color:#555; font:var(--type2-weight) 11px/1.4 var(--type2-family); }
+        .cert-editorial-copyright { padding:14px 22px; border-top:1px solid var(--ink); background:var(--paper); color:#555; font:var(--type2-weight) 11px/1.4 var(--type2-family); }
+        @media (max-width:760px) {
+            .cert-editorial-back-header { width:calc(100% - 32px); height:46px; margin-inline:16px; }
+            .cert-editorial-panorama { height:170px; margin-top:44px; }
+            .cert-page-container { padding:28px 16px 48px; }
+            .cert-page-header { display:block; margin-bottom:32px; }
+            .cert-editorial-columns,.cert-editorial-row { grid-template-columns:72px minmax(100px,.8fr) minmax(0,1.8fr); column-gap:10px; }
+            .cert-editorial-course { font-size:14px; }
+            .cert-editorial-copyright { padding-inline:16px; }
+        }
+        @media (max-width:480px) {
+            .cert-editorial-panorama { height:145px; margin-top:34px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+            .cert-editorial-columns,.cert-editorial-row { grid-template-columns:58px minmax(78px,.8fr) minmax(0,1.6fr); column-gap:7px; }
+            .cert-editorial-date { font-size:15px; }
+            .cert-editorial-institution,.cert-editorial-course { font-size:12px; }
+        }
+    </style>
+    <link rel="stylesheet" href="background-theme.css">
 </head>
 
-<body class="certificates-page inner-page">
-    <aside class="sidebar">
-        <a href="index.html" class="menu-home nav-icon" aria-label="Ir para a Home" title="Home">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M3 10 12 3l9 7v11H3z"></path><path d="M9 21v-6h6v6"></path>
-            </svg>
-        </a>
-        <button class="close-menu nav-icon" aria-label="Fechar menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
-        <nav class="sidebar-nav">
-            <h2 class="section-label">MAPA DO SITE</h2>
-            <p class="sidebar-heading">Explore<br>o portfólio.</p>
-            <ul>
-                <li><a href="certificacoes.html"><span class="sidebar-number" aria-hidden="true">01</span><span>Certificados<small>Cursos e especializa&#231;&#245;es</small></span><span class="sidebar-arrow" aria-hidden="true">&#8599;&#65038;</span></a></li>
-                <li><a href="projetos.html"><span class="sidebar-number" aria-hidden="true">02</span><span>Projetos<small>Design e desenvolvimento</small></span><span class="sidebar-arrow" aria-hidden="true">&#8599;&#65038;</span></a></li>
-            </ul>
-        </nav>
-    </aside>
-
-    <nav class="portfolio-navbar" aria-label="Navegação principal">
-        <div class="portfolio-navbar-links">
-            <a href="index.html">Início</a>
-            <a href="projetos.html">Projetos</a>
-            <a href="certificacoes.html">Certificações</a>
-        </div>
-        <div class="portfolio-navbar-social" aria-label="Redes sociais">
-            <a href="https://www.linkedin.com/in/joaoluisdutra/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.2 9.2h3.2V19H5.2zM6.8 4.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM11 9.2h3.1v1.35h.05c.43-.82 1.48-1.68 3.04-1.68 3.25 0 3.85 2.14 3.85 4.92V19h-3.2v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.76 1.2-1.76 2.43V19h-3.2z"></path></svg>
-            </a>
-            <a href="https://github.com/joaoluisdutra" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 26 26" aria-hidden="true" focusable="false"><path d="M12 .297a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.23 1.83 1.23 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12.002 12.002 0 0 0 12 .297Z"></path></svg>
-            </a>
-        </div>
-    </nav>
-
+<body class="cert-editorial-page">
+    <header class="cert-editorial-back-header">
+        <a class="cert-editorial-back" href="index.html"><svg class="cert-editorial-back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>VOLTAR</span></a>
+    </header>
+    <section class="cert-editorial-panorama" aria-label="Instituições de formação">
+        <video src="assets/thumb-certificacoes-1.mp4" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>
+        <img src="assets/thumb-certificacoes-2.jpg" alt="Registro de formação em design e tecnologia" fetchpriority="high">
+        <img src="assets/thumb-certificacoes-4.jpeg" alt="Registro de certificação profissional" loading="lazy">
+    </section>
     <main class="cert-page-container">
-        <nav class="breadcrumb" aria-label="Caminho de navegação">
-            <ol>
-                <li><a href="index.html">Início</a></li>
-                <li><span class="breadcrumb-separator" aria-hidden="true">&gt;</span><span aria-current="page">Certificados</span></li>
-            </ol>
-        </nav>
-        <header class="cert-page-header">
+<header class="cert-page-header">
             <div class="cert-page-intro">
                     <h1 class="title">Formação<br>complementar.</h1>
-                <p class="cert-page-description">Cursos, eventos e publicações que ampliam minha formação em tecnologia, design e experiência do usuário.</p>
             </div>
             <section class="cert-skills-cloud-section" aria-labelledby="cert-skills-cloud-title" hidden>
                 <div class="cert-skills-cloud-heading">
@@ -372,7 +402,7 @@
                         <strong>Responsive Web Design</strong>
 
                     </div>
-                    <div class="col"><img src="assets/logo-freecodecamp.png" class="logo-freecodecamp" alt="fCC"></div>
+                    <div class="col"><img src="assets/logo-freecodecamp.png" class="logo-freecodecamp" alt="freeCodeCamp"></div>
                     <div class="col"><a
                             href="assets/certificados/Responsive%20Web%20Design.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
                     <div class="col">
@@ -543,6 +573,16 @@
                 
                     <div class="col cert-skills-column"><div class="cert-skills">—</div></div>
                 </div>
+                <div class="certificate-row" tabindex="0">
+                    <div class="col"><strong>XVII Senpex</strong></div>
+                    <div class="col">Unibave</div>
+                    <div class="col"><a href="assets/certificados/XVII%20Senpex.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
+                </div>
+                <div class="certificate-row" tabindex="0">
+                    <div class="col"><strong>XIII Semana Acadêmica de Sistemas de Informação</strong></div>
+                    <div class="col">Unibave</div>
+                    <div class="col"><a href="assets/certificados/XIII%20Semana%20Acad%C3%AAmica%20Si%20-%202026.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
+                </div>
             </div>
         </section>
 
@@ -559,15 +599,15 @@
                 </div>
                 <div class="certificate-row" tabindex="0">
                     <div class="col">
-                        <strong>XV Senpex (Artigo Publicado)</strong>
+                        <strong>A dualidade na era da informação: impacto nos movimentos sociais e os desafios do sensacionalismo digital. Uma análise do movimento LGBTQIA+</strong>
 
                     </div>
-                    <div class="col"><img src="assets/logo-unibave.png" class="logo-unibave" alt="Senpex"></div>
+                    <div class="col">Unibave</div>
                     <div class="col"><a
                             href="assets/certificados/XV%20Senpex%20(Artigo%20Publicado).pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
                     <div class="col">
                         <p class="cert-description">Publicação do artigo: "A dualidade na era da informação: impacto nos
-                            movimentos sociais e os desafios do sensacionalismo digital". <a class="publication-article-link"
+                            movimentos sociais e os desafios do sensacionalismo digital. Uma análise do movimento LGBTQIA+". <a class="publication-article-link"
                                 href="https://www.even3.com.br/anais/xv-senpex-unibave-integracao-ensino-pesquisa-extensao-e-inovacao-para-o-alcance-dos-objetivos-de-desenvolvimento-sustentavel-ods-466414/966394-a-dualidade-na-era-da-informacao--impacto-nos-movimentos-sociais-e-os-desafios-do-sensacionalismo-digital--uma-a/"
                                 target="_blank">Ver Artigo &#8599;&#65038;</a></p>
                     </div>
@@ -575,41 +615,126 @@
                 
                     <div class="col cert-skills-column"><div class="cert-skills"><span>Pesquisa Científica</span><span>Impacto Social</span><span>Era da Informação</span></div></div>
                 </div>
+                <div class="certificate-row" tabindex="0">
+                    <div class="col"><strong>A inteligência artificial na análise forense de grandes volumes de dados em investigações de crimes cibernéticos: potencialidades, limites e contribuições para um futuro digital sustentável</strong></div>
+                    <div class="col">Unibave</div>
+                    <div class="col"><a href="assets/certificados/Artigo%20-%20A%20INTELIG%C3%8ANCIA%20ARTIFICIAL%20NA%20AN%C3%81LISE%20FORENSE.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
+                </div>
+                <div class="certificate-row" tabindex="0">
+                    <div class="col"><strong>Legenda com intenção: uma análise crítica sobre acessibilidade audiovisual, design universal e experiência do usuário na construção de mídias inclusivas</strong></div>
+                    <div class="col">Unibave</div>
+                    <div class="col"><a href="assets/certificados/Artigo%20-%20LEGENDA%20COM%20INTEN%C3%87%C3%83O.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
+                </div>
+                <div class="certificate-row" tabindex="0">
+                    <div class="col"><strong>Ferramentas de IA generativa no contexto educacional: impactos na autonomia intelectual dos estudantes</strong></div>
+                    <div class="col">Unibave</div>
+                    <div class="col"><a href="assets/certificados/Artigo%20-%20FERRAMENTAS%20DE%20IA%20GENERATIVA%20NO.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
+                </div>
+                <div class="certificate-row" tabindex="0">
+                    <div class="col"><strong>Human experience design e a construção de interfaces conscientes: a hierarquia visual aplicada à redução da carga cognitiva no trabalho remoto</strong></div>
+                    <div class="col">Unibave</div>
+                    <div class="col"><a href="assets/certificados/Artigo%20-%20HUMAN%20EXPERIENCE%20DESIGN%20E%20A%20CONSTRU%C3%87%C3%83O.pdf" target="_blank" rel="noopener noreferrer" class="cert-link">Ver certificado</a></div>
+                </div>
             </div>
         </section>
         </section>
     </main>
-    <footer class="contact-footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-info">
-                    <h2 class="section-label">Contato</h2>
-                    <h3 class="footer-title">Dúvidas sobre meu currículo? Entre em contato!</h3>
-                    <a href="mailto:joaoluisdutrra@gmail.com" class="footer-email">joaoluisdutrra@gmail.com</a><br>
-                    <a href="https://wa.me/+5548999925123" class="footer-number">+5548999925123</a>
-                </div>
-                <form action="https://formspree.io/f/xnjlbdoa" method="POST" class="contact-form">
-                    <div class="form-group">
-                        <label for="cert-contact-name">Seu Nome</label>
-                        <input id="cert-contact-name" type="text" name="name" placeholder="Seu Nome" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="cert-contact-email">Seu E-mail</label>
-                        <input id="cert-contact-email" type="email" name="_replyto" placeholder="Seu E-mail" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="cert-contact-message">Sua Mensagem</label>
-                        <textarea id="cert-contact-message" name="message" rows="4" placeholder="Sua Mensagem" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn site-button">Enviar Mensagem</button>
-                </form>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 João Luís Dutra. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
+    <footer class="cert-editorial-copyright">© 2026 João Luís Dutra</footer>
+    <script>
+        (() => {
+            const dateByCourse = new Map([
+                ...[
+                    'UI / UX Design Specialization',
+                    'Professional Certificate Google UX Design',
+                    'Foundations of User Experience (UX) Design',
+                    'Start the UX Design Process',
+                    'Build Wireframes and Low-Fidelity Prototypes',
+                    'Conduct UX Research and Test Early Concepts',
+                    'Create High-Fidelity Designs and Prototypes in Figma',
+                    'Build Dynamic User Interfaces (UI) for Websites',
+                    'Design a User Experience for Social Good',
+                    'Visual Elements of User Interface Design',
+                    'UX Design Fundamentals',
+                    'Web Design: Strategy and Information Architecture',
+                    'Web Design: Wireframes to Prototypes',
+                    'Color Theory for Visual Communication',
+                    'História do Design, Estética e Estilos de Design',
+                    'Building Better User Experiences',
+                    'Introduction to UX Design',
+                    'Functional Testing with Tester Work Course',
+                    'HTML, CSS and JS for Beginners',
+                    'Imersão Dev + Google Gemini',
+                    'Fiepe',
+                    'Acafe Challenge',
+                    'XVII Senpex',
+                    'XIII Semana Acadêmica de Sistemas de Informação',
+                    'A inteligência artificial na análise forense de grandes volumes de dados em investigações de crimes cibernéticos: potencialidades, limites e contribuições para um futuro digital sustentável',
+                    'Legenda com intenção: uma análise crítica sobre acessibilidade audiovisual, design universal e experiência do usuário na construção de mídias inclusivas',
+                    'Ferramentas de IA generativa no contexto educacional: impactos na autonomia intelectual dos estudantes',
+                    'Human experience design e a construção de interfaces conscientes: a hierarquia visual aplicada à redução da carga cognitiva no trabalho remoto'
+                ].map(course => [course, '2026']),
+                ...[
+                    'Imersão Front-End',
+                    'Jornada Design Gráfico',
+                    'XVI Senpex',
+                    'Oficina/Workshop - INVENTEC'
+                ].map(course => [course, '2025']),
+                ...[
+                    'Design Centrado no Usuário',
+                    'Responsive Web Design',
+                    'Imersão Inteligência Artificial',
+                    'Java',
+                    'XI Semana Acadêmica de Sistemas de Informação',
+                    'XII Semana Acadêmica de Sistemas de Informação',
+                    'A dualidade na era da informação: impacto nos movimentos sociais e os desafios do sensacionalismo digital. Uma análise do movimento LGBTQIA+'
+                ].map(course => [course, '2024'])
+            ]);
+            document.querySelectorAll('.certificates-list').forEach(list => {
+                const category = list.closest('.category-group')?.querySelector('.category-title')?.textContent.trim() || '';
+                const itemLabel = /evento/i.test(category) ? 'Evento' : /publica/i.test(category) ? 'Artigo' : 'Curso';
+                const columns = ['Data', 'Instituição', itemLabel];
+                list.querySelector('.certificate-row.header')?.remove();
+                const heading = document.createElement('div');
+                heading.className = 'cert-editorial-columns';
+                columns.forEach(label => {
+                    const cell = document.createElement('span');
+                    cell.textContent = label;
+                    heading.append(cell);
+                });
+                list.prepend(heading);
 
+                list.querySelectorAll('.certificate-row:not(.header)').forEach(row => {
+                    const cells = [...row.querySelectorAll(':scope > .col')];
+                    const course = (cells[0]?.querySelector('strong')?.textContent || cells[0]?.textContent || 'Curso').replace(/\s+/g, ' ').trim();
+                    const institutionImage = cells[1]?.querySelector('img');
+                    const institution = institutionImage?.alt?.trim() || cells[1]?.textContent.trim() || '—';
+                    const certificate = cells[2]?.querySelector('a[href]');
+                    const date = row.dataset.date || row.dataset.issuedAt || dateByCourse.get(course) || '—';
+
+                    row.className = 'cert-editorial-row';
+                    row.replaceChildren();
+                    const dateCell = document.createElement('span');
+                    dateCell.className = 'cert-editorial-date';
+                    dateCell.textContent = date;
+                    const institutionCell = document.createElement('span');
+                    institutionCell.className = 'cert-editorial-institution';
+                    institutionCell.textContent = institution;
+                    const courseCell = document.createElement(certificate ? 'a' : 'span');
+                    courseCell.className = certificate ? 'cert-editorial-course cert-editorial-course-link' : 'cert-editorial-course';
+                    courseCell.textContent = course;
+                    if (certificate) {
+                        courseCell.href = certificate.getAttribute('href');
+                        courseCell.target = '_blank';
+                        courseCell.rel = 'noopener noreferrer';
+                        courseCell.setAttribute('aria-label', `Abrir certificado de ${course} em nova aba`);
+                    }
+                    row.append(dateCell, institutionCell, courseCell);
+                });
+            });
+        })();
+    </script>
+
+    <script src="background-theme.js"></script>
 </body>
 
 </html>

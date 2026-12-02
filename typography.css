@@ -1,0 +1,70 @@
+﻿:root {
+  --type1-family: 'Manrope', Arial, Helvetica, sans-serif;
+  --type1-size: clamp(3.2rem, 10vw, 8rem);
+  --type1-weight: 600;
+  --type1-line-height: .9;
+  --type1-letter-spacing: -.09em;
+
+  --type2-family: 'Raleway', Arial, Helvetica, sans-serif;
+  --type2-size: 16px;
+  --type2-weight: 400;
+  --type2-line-height: 1.5;
+
+  --type3-family: 'Manrope', Arial, Helvetica, sans-serif;
+  --type3-size: 12px;
+  --type3-weight: 600;
+  --type3-line-height: 1.3;
+
+  --type4-family: 'Manrope', Arial, Helvetica, sans-serif;
+  --type4-size: clamp(3rem, 8vw, 6.5rem);
+  --type4-weight: 500;
+  --type4-line-height: .95;
+  --type4-letter-spacing: -.075em;
+  --type5-family: 'Manrope', Arial, Helvetica, sans-serif;
+  --type5-size: clamp(2rem, 5.2vw, 4.5rem);
+  --type5-weight: 400;
+  --type5-line-height: .98;
+  --type5-letter-spacing: -.075em;
+
+}
+
+.type1 {
+  font-family: var(--type1-family);
+  font-size: var(--type1-size);
+  font-weight: var(--type1-weight);
+  line-height: var(--type1-line-height);
+  letter-spacing: var(--type1-letter-spacing);
+}
+
+.type2 {
+  font-family: var(--type2-family);
+  font-size: var(--type2-size);
+  font-weight: var(--type2-weight);
+  line-height: var(--type2-line-height);
+}
+
+.type3 {
+  font-family: var(--type3-family);
+  font-size: var(--type3-size);
+  font-weight: var(--type3-weight);
+  line-height: var(--type3-line-height);
+}
+
+.type4 {
+  font-family: var(--type4-family);
+  font-size: var(--type4-size);
+  font-weight: var(--type4-weight);
+  line-height: var(--type4-line-height);
+  letter-spacing: var(--type4-letter-spacing);
+}
+
+.type5 {
+  font-family: var(--type5-family);
+  font-size: var(--type5-size);
+  font-weight: var(--type5-weight);
+  line-height: var(--type5-line-height);
+  letter-spacing: var(--type5-letter-spacing);
+}
+
+
+p:not(.type1):not(.type3):not(.type4):not(.type5):not(.case-panel-step):not(.case-eyebrow) { font-family: var(--type2-family); }

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F7F3">
+    <meta name="description" content="Currículo de João Luís Dutra, designer de interfaces e desenvolvedor web.">
+    <title>Currículo — João Luís Dutra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { color-scheme: light; --paper:#F0EEE9; --ink:#202020; --muted:#62645f; --line:#a9aaa3; --accent:#C0E6BA; }
+        * { box-sizing:border-box; }
+        body { margin:0; background:#e9eae5; color:var(--ink); font-family:'Raleway',Arial,sans-serif; }
+        .preview-tools { display:flex; justify-content:space-between; align-items:center; width:min(100% - 32px, 900px); margin:20px auto 14px; }
+        .preview-tools a,.preview-tools button { border:1px solid var(--ink); border-radius:999px; padding:9px 15px; background:var(--paper); color:var(--ink); font:600 12px/1.2 'Manrope',Arial,sans-serif; text-decoration:none; cursor:pointer; }
+        .preview-tools button { background:var(--ink); color:#fff; }
+        .resume-sheet { display:flex; flex-direction:column; width:min(100% - 32px, 794px); min-height:1123px; margin:0 auto 24px; padding:58px 62px; background:var(--paper); box-shadow:0 10px 36px rgb(0 0 0 / 12%); }
+        .resume-header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-bottom:27px; border-bottom:2px solid var(--ink); }
+        h1 { max-width:540px; margin:0; font:700 clamp(38px,6vw,62px)/.92 'Manrope',Arial,sans-serif; letter-spacing:-.075em; }
+        .resume-role { margin:14px 0 0; font:600 15px/1.4 'Manrope',Arial,sans-serif; letter-spacing:.03em; }
+        .resume-mark { flex:0 0 58px; width:58px; height:58px; border-radius:50%; background:var(--accent); }
+        .contact-row { display:flex; flex-wrap:wrap; gap:8px 16px; padding:16px 0 22px; border-bottom:1px solid var(--line); font:500 11.5px/1.55 'Manrope',Arial,sans-serif; }
+        .contact-row a { color:inherit; text-decoration:none; }
+        .contact-row a:hover { text-decoration:underline; text-underline-offset:2px; }
+        .resume-section { margin-top:24px; }
+        .resume-section h2 { margin:0 0 11px; padding-bottom:7px; border-bottom:1px solid var(--line); font:700 11px/1.35 'Manrope',Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+        .resume-section p { margin:0; font-size:14px; line-height:1.6; }
+        .resume-columns { display:grid; flex:1; grid-template-columns:1.15fr .85fr; gap:30px; }
+        .project-list { display:grid; gap:13px; margin:0; padding:0; list-style:none; }
+        .project-list li { font-size:12.5px; line-height:1.55; }
+        .project-list strong { font:700 12.5px/1.45 'Manrope',Arial,sans-serif; }
+        .education-line { display:flex; justify-content:space-between; gap:12px; font-size:13px; line-height:1.6; }
+        .education-line strong { font-family:'Manrope',Arial,sans-serif; }
+        .skill-list { display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none; }
+        .skill-list li { padding:6px 9px; border:1px solid var(--ink); border-radius:999px; font:500 11px/1.25 'Manrope',Arial,sans-serif; }
+        .cert-list { margin:0; padding-left:18px; font-size:12px; line-height:1.6; }
+        .resume-foot { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:auto; padding-top:12px; border-top:1px solid var(--ink); color:var(--muted); font:500 10px/1.4 'Manrope',Arial,sans-serif; }
+        .resume-foot a { color:inherit; text-decoration:none; }
+        @media (max-width:650px) {
+            .resume-sheet { min-height:0; padding:32px 24px; }
+            .resume-header { gap:12px; }
+            .resume-mark { flex-basis:42px; width:42px; height:42px; }
+            .resume-columns { grid-template-columns:1fr; gap:0; }
+            .education-line { flex-direction:column; gap:0; }
+        }
+        @page { size:A4; margin:0; }
+        @media print {
+            body { background:#fff !important; }
+            .preview-tools { display:none; }
+            .resume-sheet { width:210mm; height:297mm; min-height:297mm; margin:0; padding:15mm 16mm; box-shadow:none; }
+            .resume-header { padding-bottom:20px; }
+            .resume-role { font-size:12px; }
+            .contact-row { padding:13px 0 17px; font-size:10.5px; }
+            .resume-section { margin-top:19px; }
+            .resume-section h2 { font-size:10px; }
+            .resume-section p { font-size:12.5px; }
+            .project-list { gap:9px; }
+            .project-list li,.cert-list { font-size:11.5px; }
+            .project-list strong { font-size:11.5px; }
+            .education-line { font-size:11px; }
+            .skill-list { gap:5px; }
+            .skill-list li { font-size:10px; padding:4px 7px; }
+            .resume-foot { font-size:9px; }
+        }
+    </style>
+    <link rel="stylesheet" href="background-theme.css">
+</head>
+<body>
+    <nav class="preview-tools" aria-label="Ações do currículo">
+        <a href="index.html">← Voltar ao portfólio</a>
+        <button type="button" onclick="window.print()">Imprimir / salvar em PDF</button>
+    </nav>
+    <main class="resume-sheet">
+        <header class="resume-header">
+            <div>
+                <h1>João Luís Dutra</h1>
+                <p class="resume-role">Designer de interfaces · Web Designer · Desenvolvedor Front-End</p>
+            </div>
+            <span class="resume-mark" aria-hidden="true"></span>
+        </header>
+
+        <div class="contact-row" aria-label="Contato e perfis">
+            <a href="mailto:joaoluisdutrra@gmail.com">joaoluisdutrra@gmail.com</a>
+            <a href="https://wa.me/5548999925123">+55 48 99992-5123</a>
+            <a href="https://www.linkedin.com/in/joaoluisdutra/">LinkedIn</a>
+            <a href="https://github.com/joaoluisdutra">GitHub</a>
+            <a href="https://busca-cv-lattes.cnpq.br/curriculo/5489493718391993">Lattes</a>
+            <a href="https://joaoluisdutra.github.io/portfolio/">Portfólio</a>
+        </div>
+
+        <section class="resume-section">
+            <h2>Perfil</h2>
+            <p>Graduando em Sistemas de Informação pelo Unibave, com interesse em criar experiências digitais que unem clareza, identidade visual e funcionalidade. Desenvolve projetos de UI/UX, Web Design, Design Gráfico e Front-End, da pesquisa e prototipação à implementação de interfaces responsivas.</p>
+        </section>
+
+        <div class="resume-columns">
+            <div>
+                <section class="resume-section">
+                    <h2>Projetos selecionados</h2>
+                    <ul class="project-list">
+                        <li><strong>Digita Comigo · 2026</strong> — jogo educativo de digitação com identidade visual própria e aplicação web.</li>
+                        <li><strong>Dropit · 2026</strong> — interface de aplicativo para acompanhar produtos e listas de desejos.</li>
+                        <li><strong>TinyBites · 2026</strong> — interface de aplicativo voltado à alimentação infantil.</li>
+                        <li><strong>Petly · 2025</strong> — projeto de experiência do usuário para aplicativo.</li>
+                        <li><strong>Site interativo · 2026</strong> — website criado durante curso da Awwwards Academy.</li>
+                        <li><strong>Booker Prizes Archive · 2026</strong> — arquivo digital editorial dedicado ao Booker Prize.</li>
+                        <li><strong>Outros trabalhos</strong> — interfaces inspiradas no Spotify e Adidas, páginas de produto e apresentação, design editorial e campanhas para redes sociais.</li>
+                    </ul>
+                </section>
+                <section class="resume-section">
+                    <h2>Publicações e eventos</h2>
+                    <p>Artigos e trabalhos apresentados no Senpex/Unibave, com temas de inteligência artificial, análise forense, acessibilidade audiovisual, design universal, experiência do usuário e interfaces para o trabalho remoto.</p>
+                </section>
+            </div>
+
+            <div>
+                <section class="resume-section">
+                    <h2>Formação</h2>
+                    <div class="education-line"><strong>Sistemas de Informação</strong><span>Em andamento</span></div>
+                    <p>Centro Universitário Barriga Verde (Unibave)</p>
+                </section>
+                <section class="resume-section">
+                    <h2>Competências</h2>
+                    <ul class="skill-list">
+                        <li>UI/UX Design</li><li>Pesquisa de UX</li><li>Wireframes</li><li>Prototipação</li>
+                        <li>Figma</li><li>Web Design</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+                        <li>Design Gráfico</li><li>Design Visual</li><li>Interfaces responsivas</li>
+                    </ul>
+                </section>
+                <section class="resume-section">
+                    <h2>Formação complementar</h2>
+                    <ul class="cert-list">
+                        <li>Google UX Design Professional Certificate e UI/UX Design Specialization.</li>
+                        <li>Certificados em pesquisa, wireframes, prototipação e design de interfaces.</li>
+                        <li>Responsive Web Design — freeCodeCamp.</li>
+                        <li>HTML, CSS e JavaScript; Web Design e Design Gráfico.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+        <footer class="resume-foot">
+            <span>João Luís Dutra · Currículo</span>
+            <a href="https://joaoluisdutra.github.io/portfolio/">joaoluisdutra.github.io/portfolio</a>
+        </footer>
+    </main>
+    <script src="background-theme.js"></script>
+</body>
+</html>

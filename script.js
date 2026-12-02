@@ -665,7 +665,7 @@ const initializeProjectFilters = () => {
         number: Number(card.querySelector('.project-number').textContent.trim())
     }));
     let selectedCategory = null;
-    let selectedOrder = 'desc';
+    let selectedOrder = 'asc';
     const categories = ['Front-End Development', 'Web Design', 'UI & UX Design', 'Graphic Design'];
     const buttons = [];
 
@@ -804,6 +804,161 @@ const initializeProjectFilters = () => {
     }
 };
 
+function initializeEditorialProjectPages() {
+    const body = document.body;
+    const main = body?.querySelector('.case-container');
+    if (!main || !body.classList.contains('case-page') || main.dataset.editorialReady) return;
+
+    const sourceHeader = main.querySelector('.case-header');
+    if (!sourceHeader) return;
+    const title = sourceHeader.querySelector('h1')?.textContent.trim() || document.title;
+    const summary = sourceHeader.querySelector('.case-summary')?.textContent.trim() || '';
+    const projectOrder = [
+        ['projeto-digita-comigo.html', 'Digita Comigo', 'assets/screenshort-digita-comigo-index.png'],
+        ['projeto-dropit.html', 'Dropit', 'assets/thumbs/014.png'],
+        ['projeto-tiny-bites.html', 'Tiny Bites', 'assets/thumbs/013.png'],
+        ['projeto-petly.html', 'Petly', 'assets/thumbs/012.png'],
+        ['projeto-awwwards-yannick-course.html', 'Yannick Course', 'assets/thumbs/011.png'],
+        ['projeto-dev-alura-google.html', 'Alura + Google', 'assets/thumbs/010.png'],
+        ['projeto-imersao-front-end-alura.html', 'Imersão Front-End', 'assets/thumbs/009.png'],
+        ['projeto-slider-adidas.html', 'Slider Adidas', 'assets/thumbs/008.png'],
+        ['projeto-app-ampara.html', 'Ampara', 'assets/thumbs/007.png'],
+        ['projeto-product-page.html', 'Product Page', 'assets/thumbs/006.png'],
+        ['projeto-jornada-design-ebac.html', 'Jornada de Design', 'assets/thumbs/005.png'],
+        ['projeto-ferdicakes.html', 'FerdiCakes', 'assets/thumbs/004.png'],
+        ['projeto-tribute-page.html', 'Tribute Page', 'assets/thumbs/003.png'],
+        ['projeto-social-media-content.html', 'Social Media Content', 'assets/thumbs/002.png'],
+    ];
+    const currentFile = location.pathname.split('/').pop();
+    const currentIndex = projectOrder.findIndex(([url]) => url === currentFile);
+    const factRows = [...(sourceHeader.querySelectorAll('.case-header-facts > div'))];
+    const role = factRows.find(row => /papel|role/i.test(row.querySelector('dt')?.textContent || ''))?.querySelector('dd')?.textContent.trim() || '';
+    const year = factRows.find(row => /ano|year/i.test(row.querySelector('dt')?.textContent || ''))?.querySelector('dd')?.textContent.trim() || '';
+    const categoryRow = factRows.find(row => row.classList.contains('project-categories-row'));
+    const services = categoryRow ? [...categoryRow.querySelectorAll('.project-category')].map(item => item.textContent.trim()) : [];
+    const tools = factRows.find(row => /tecnologias|ferramentas/i.test(row.querySelector('dt')?.textContent || ''))?.querySelector('dd')?.textContent.split(/[·,]/).map(item => item.trim()).filter(Boolean) || [];
+    tools.forEach(item => { if (services.length < 4 && !services.includes(item)) services.push(item); });
+    const liveLink = [...(sourceHeader.querySelectorAll('.case-header-actions a'))].find(link => /^https?:/i.test(link.href));
+    const demoVideo = main.querySelector('.case-content video source[src], .case-panel video source[src], video source[src]');
+    const demoVideoSrc = demoVideo?.getAttribute('src') || main.querySelector('video[src]')?.getAttribute('src');
+    const contentImages = [...main.querySelectorAll('.case-content img, .case-panel img, .case-showcase img')]
+        .filter((img, index, all) => {
+            const src = img.getAttribute('src') || img.dataset.src;
+            return src && !/(?:^|\/)thumbs\//i.test(src)
+                && all.findIndex(item => (item.getAttribute('src') || item.dataset.src) === src) === index;
+        });
+    const page = document.createElement('div');
+    page.className = 'editorial-project';
+    page.innerHTML = `<div class="editorial-project-hero" role="img" aria-label="Placeholder para imagem de ${title.replaceAll('"', '&quot;')}"><span>Imagem do projeto</span></div>
+        <section class="editorial-project-info" aria-label="Ficha técnica do projeto">
+            <div class="editorial-project-intro"><h1></h1><p class="editorial-project-year"></p><a class="editorial-project-live" target="_blank" rel="noopener noreferrer">Ver projeto <span aria-hidden="true">↗</span></a></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label">Challenge:</p><p class="editorial-project-summary"></p></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label">Services:</p><ul class="editorial-project-services"></ul></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label">Role:</p><p class="editorial-project-role"></p></div>
+        </section>
+        <details class="editorial-project-gallery-disclosure"><summary><span class="editorial-project-gallery-label"></span><span class="editorial-project-gallery-count"></span><span class="editorial-project-gallery-icon" aria-hidden="true">+</span></summary><section class="editorial-project-gallery" aria-label="Imagens do projeto"></section></details>
+        <footer class="editorial-project-more"><div class="editorial-project-more-inner"><p>Mais projetos</p><div class="editorial-project-related"></div></div></footer>`;
+    page.querySelector('.editorial-project-info h1').textContent = title;
+    page.querySelector('.editorial-project-year').textContent = year;
+    page.querySelector('.editorial-project-year').hidden = !year;
+    page.querySelector('.editorial-project-summary').textContent = summary;
+    page.querySelector('.editorial-project-role').textContent = role;
+    const hero = page.querySelector('.editorial-project-hero');
+    const projectThumb = currentIndex >= 0 ? projectOrder[currentIndex][2] : null;
+    if (!demoVideoSrc && projectThumb) {
+        const image = document.createElement('img');
+        image.className = 'editorial-project-hero-image';
+        image.src = projectThumb;
+        image.alt = `Imagem de cabeçalho do projeto ${title}`;
+        image.fetchPriority = 'high';
+        hero.replaceChildren(image);
+        hero.classList.add('has-image');
+        hero.setAttribute('role', 'img');
+        hero.setAttribute('aria-label', `Imagem do projeto ${title}`);
+    }
+    if (demoVideoSrc) {
+        const video = document.createElement('video');
+        video.className = 'editorial-project-hero-video';
+        video.muted = true;
+        video.autoplay = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-hidden', 'true');
+        const matchHeroToVideo = () => {
+            if (!video.videoWidth || !video.videoHeight) return;
+            hero.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+            hero.style.height = 'auto';
+            hero.style.minHeight = '0';
+        };
+        video.addEventListener('loadedmetadata', matchHeroToVideo, { once: true });
+        const source = document.createElement('source');
+        source.src = demoVideoSrc;
+        source.type = 'video/mp4';
+        video.append(source);
+        hero.append(video);
+        hero.classList.add('has-video');
+        matchHeroToVideo();
+        video.play().catch(() => {});
+    }
+    const liveButton = page.querySelector('.editorial-project-live');
+    if (liveLink) liveButton.href = liveLink.href;
+    else liveButton.hidden = true;
+    const servicesList = page.querySelector('.editorial-project-services');
+    services.slice(0, 4).forEach(service => {
+        const item = document.createElement('li'); item.textContent = service; servicesList.append(item);
+    });
+    const galleryDisclosure = page.querySelector('.editorial-project-gallery-disclosure');
+    const gallery = page.querySelector('.editorial-project-gallery');
+    if (contentImages.length) {
+        page.querySelector('.editorial-project-gallery-label').textContent = 'Ver galeria completa';
+        page.querySelector('.editorial-project-gallery-count').textContent = `${contentImages.length} imagens`;
+        let galleryLoaded = false;
+        galleryDisclosure.addEventListener('toggle', () => {
+            if (!galleryDisclosure.open || galleryLoaded) return;
+            galleryLoaded = true;
+            contentImages.forEach((source, index) => {
+                const figure = document.createElement('figure');
+                const img = document.createElement('img');
+                img.src = source.getAttribute('src') || source.dataset.src;
+                img.alt = source.alt || `Imagem ${index + 1} do projeto ${title}`;
+                img.loading = 'lazy';
+                figure.append(img); gallery.append(figure);
+            });
+        });
+    } else {
+        galleryDisclosure.remove();
+    }
+    const related = page.querySelector('.editorial-project-related');
+    projectOrder.slice(currentIndex + 1, currentIndex + 4).forEach(([url, name, thumb]) => {
+        const link = document.createElement('a'); link.href = url;
+        const img = document.createElement('img'); img.src = thumb; img.alt = ''; img.loading = 'lazy';
+        const caption = document.createElement('span'); caption.textContent = name;
+        link.append(img, caption); related.append(link);
+    });
+    if (!related.children.length) projectOrder.slice(0, 3).forEach(([url, name, thumb]) => {
+        const link = document.createElement('a'); link.href = url;
+        const img = document.createElement('img'); img.src = thumb; img.alt = ''; img.loading = 'lazy';
+        const caption = document.createElement('span'); caption.textContent = name;
+        link.append(img, caption); related.append(link);
+    });
+    const backLink = main.querySelector('.mobile-back-link');
+    main.replaceChildren(page);
+    backLink?.remove();
+    const backHeader = document.createElement('header');
+    backHeader.className = 'editorial-project-back-header';
+    backHeader.innerHTML = '<a class="editorial-project-back" href="projetos.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>VOLTAR</span></a>';
+    body.prepend(backHeader);
+    body.querySelectorAll('.contact-footer').forEach(footer => footer.remove());
+    main.dataset.editorialReady = 'true';
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeEditorialProjectPages, { once: true });
+} else {
+    initializeEditorialProjectPages();
+}
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeProjectFilters, { once: true });
 } else {
@@ -902,6 +1057,18 @@ if (skillIcons.length > 0) {
             imageClone.loading = 'eager';
             imageFigure.append(imageClone);
             showcase.append(imageFigure);
+        } else {
+            const projectNumber = caseHeader?.querySelector('.case-eyebrow')?.textContent.match(/Projeto\s+(\d{3})/i)?.[1];
+            if (projectNumber) {
+                const imageFigure = document.createElement('figure');
+                imageFigure.className = 'case-showcase-demo';
+                const image = document.createElement('img');
+                image.src = `assets/thumbs/${projectNumber}.png`;
+                image.alt = `Imagem de cabeçalho do projeto ${projectNumber}`;
+                image.loading = 'eager';
+                imageFigure.append(image);
+                showcase.append(imageFigure);
+            }
         }
     }
     caseContent?.before(showcase);
@@ -1426,7 +1593,7 @@ function initializeProjectEditorialIndex() {
 
     cards.forEach((card, index) => {
         const number = card.querySelector('.project-number');
-        if (number) number.textContent = String(index + 1).padStart(2, '0');
+        if (number) number.textContent = String(cards.length + 1 - index).padStart(3, '0');
         const title = card.querySelector('.project-title');
         if (!title) return;
         if (!title.dataset.lettersWrapped) {
@@ -1453,7 +1620,7 @@ function initializeProjectEditorialIndex() {
         const label = document.createElement('span');
         label.className = 'project-index-category';
         label.textContent = category;
-        title.after(label);
+        title.append(label);
     });
 
     const preview = document.createElement('aside');
@@ -1484,20 +1651,12 @@ function initializeProjectEditorialIndex() {
     const positionPreview = card => {
         const cardBounds = card.getBoundingClientRect();
         const galleryBounds = gallery.getBoundingClientRect();
-        const sideGap = 22;
-        const availableRight = window.innerWidth - galleryBounds.right - sideGap - 16;
-        const availableLeft = galleryBounds.left - sideGap - 16;
-        const width = Math.max(150, Math.min(580, Math.max(availableRight, availableLeft)));
-        const left = availableRight >= width
-            ? galleryBounds.right + sideGap
-            : availableLeft >= width
-                ? galleryBounds.left - sideGap - width
-                : Math.max(16, Math.min(galleryBounds.right + sideGap, window.innerWidth - width - 16));
+        const width = Math.min(760, window.innerWidth - 32);
         preview.style.width = `${width}px`;
-        const height = preview.getBoundingClientRect().height;
-        const top = Math.max(16, Math.min(cardBounds.top + (cardBounds.height - height) / 2, window.innerHeight - height - 16));
-        preview.style.left = `${left}px`;
-        preview.style.top = `${top}px`;
+        preview.style.left = 'auto';
+        preview.style.right = '24px';
+        preview.style.top = '50%';
+        preview.style.transform = 'translateY(-50%)';
     };
     const showPreview = card => {
         window.clearTimeout(closeTimer);
@@ -1506,11 +1665,23 @@ function initializeProjectEditorialIndex() {
             return;
         }
         activeCard = card;
-        const source = card.querySelector('.project-card-thumb');
+        const sources = [...card.querySelectorAll('.project-card-thumb')];
+        const source = sources[0];
         if (!source) return;
 
         preview.replaceChildren();
-        if (source instanceof HTMLVideoElement) {
+        if (sources.length > 1 && sources.every(item => item instanceof HTMLImageElement)) {
+            const pair = document.createElement('div');
+            pair.className = 'project-hover-media-pair';
+            sources.forEach(item => {
+                const image = document.createElement('img');
+                image.className = 'project-hover-media';
+                image.src = item.currentSrc || item.src;
+                image.alt = '';
+                pair.append(image);
+            });
+            preview.append(pair);
+        } else if (source instanceof HTMLVideoElement) {
             const video = document.createElement('video');
             video.className = 'project-hover-media';
             video.muted = true;
@@ -1658,7 +1829,7 @@ function initializeMobileBackLink() {
     const isProjectCase = page.classList.contains('case-page');
     const isListingPage = page.classList.contains('projects-page')
         || page.classList.contains('certificates-page');
-    if (!isProjectCase && !isListingPage) return;
+    if (isProjectCase || !isListingPage) return;
 
     const main = page.querySelector('main');
     if (!main || main.querySelector('.mobile-back-link')) return;
