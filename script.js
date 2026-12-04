@@ -851,13 +851,16 @@ function initializeEditorialProjectPages() {
     page.className = 'editorial-project';
     page.innerHTML = `<div class="editorial-project-hero" role="img" aria-label="Placeholder para imagem de ${title.replaceAll('"', '&quot;')}"><span>Imagem do projeto</span></div>
         <section class="editorial-project-info" aria-label="Ficha técnica do projeto">
-            <div class="editorial-project-intro"><h1></h1><p class="editorial-project-year"></p><a class="editorial-project-live" target="_blank" rel="noopener noreferrer">Ver projeto <span aria-hidden="true">↗</span></a></div>
-            <div class="editorial-project-detail"><p class="editorial-project-label">Challenge:</p><p class="editorial-project-summary"></p></div>
-            <div class="editorial-project-detail"><p class="editorial-project-label">Services:</p><ul class="editorial-project-services"></ul></div>
-            <div class="editorial-project-detail"><p class="editorial-project-label">Role:</p><p class="editorial-project-role"></p></div>
+            <div class="editorial-project-intro"><h1></h1><p class="editorial-project-year"></p><a class="editorial-project-live" target="_blank" rel="noopener noreferrer">Ver projeto <span class="site-link-arrow" aria-hidden="true"></span></a></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label">Descrição:</p><p class="editorial-project-summary"></p></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label">Habilidades:</p><ul class="editorial-project-services"></ul></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label">Meu papel:</p><p class="editorial-project-role"></p></div>
         </section>
         <details class="editorial-project-gallery-disclosure"><summary><span class="editorial-project-gallery-label"></span><span class="editorial-project-gallery-count"></span><span class="editorial-project-gallery-icon" aria-hidden="true">+</span></summary><section class="editorial-project-gallery" aria-label="Imagens do projeto"></section></details>
-        <footer class="editorial-project-more"><div class="editorial-project-more-inner"><p>Mais projetos</p><div class="editorial-project-related"></div></div></footer>`;
+        <footer class="editorial-project-more">
+            <div class="editorial-project-more-inner"><p>Mais projetos</p><div class="editorial-project-related"></div></div>
+            <p class="editorial-project-copyright">© 2026 João Luís Dutra</p>
+        </footer>`;
     page.querySelector('.editorial-project-info h1').textContent = title;
     page.querySelector('.editorial-project-year').textContent = year;
     page.querySelector('.editorial-project-year').hidden = !year;
@@ -902,15 +905,20 @@ function initializeEditorialProjectPages() {
         video.play().catch(() => {});
     }
     const liveButton = page.querySelector('.editorial-project-live');
-    if (liveLink) liveButton.href = liveLink.href;
+    if (liveLink && !main.hasAttribute('data-hide-project-link')) liveButton.href = liveLink.href;
     else liveButton.hidden = true;
+    const presentationLink = main.querySelector('.case-presentation-link');
+    if (presentationLink) {
+        presentationLink.classList.add('editorial-project-live');
+        page.querySelector('.editorial-project-intro').append(presentationLink);
+    }
     const servicesList = page.querySelector('.editorial-project-services');
     services.slice(0, 4).forEach(service => {
         const item = document.createElement('li'); item.textContent = service; servicesList.append(item);
     });
     const galleryDisclosure = page.querySelector('.editorial-project-gallery-disclosure');
     const gallery = page.querySelector('.editorial-project-gallery');
-    if (contentImages.length) {
+    if (contentImages.length && !main.hasAttribute('data-hide-gallery')) {
         page.querySelector('.editorial-project-gallery-label').textContent = 'Ver galeria completa';
         page.querySelector('.editorial-project-gallery-count').textContent = `${contentImages.length} imagens`;
         let galleryLoaded = false;
@@ -920,10 +928,14 @@ function initializeEditorialProjectPages() {
             contentImages.forEach((source, index) => {
                 const figure = document.createElement('figure');
                 const img = document.createElement('img');
+                const caption = document.createElement('figcaption');
                 img.src = source.getAttribute('src') || source.dataset.src;
-                img.alt = source.alt || `Imagem ${index + 1} do projeto ${title}`;
+                img.alt = source.alt;
                 img.loading = 'lazy';
-                figure.append(img); gallery.append(figure);
+                const originalCaption = source.closest('figure')?.querySelector('figcaption')?.textContent.trim();
+                caption.textContent = originalCaption || source.alt.trim() || `${title} · Imagem ${index + 1}`;
+                figure.append(img, caption);
+                gallery.append(figure);
             });
         });
     } else {
@@ -1140,7 +1152,7 @@ if (skillIcons.length > 0) {
     const infoTrigger = document.createElement('button');
     infoTrigger.type = 'button';
     infoTrigger.className = 'case-info-trigger';
-    infoTrigger.innerHTML = 'Informações técnicas <span aria-hidden="true">↗︎</span>';
+    infoTrigger.innerHTML = 'Informações técnicas <span class="site-link-arrow" aria-hidden="true"></span>';
     const headerActions = document.createElement('div');
     headerActions.className = 'project-actions case-header-actions';
     headerActions.append(infoTrigger);

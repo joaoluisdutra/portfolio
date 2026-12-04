@@ -39,8 +39,8 @@
         .cert-editorial-back-arrow path { fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
         .cert-editorial-back:hover,.cert-editorial-back:focus-visible { color:var(--blue); }
         .cert-editorial-panorama {
-            display:grid; grid-template-columns:.95fr 1.35fr 1.45fr;
-            width:100%; height:clamp(220px,33vw,460px); margin-top:clamp(56px,6vw,88px); overflow:hidden;
+            display:grid; grid-template-columns:1.35fr 1.45fr .95fr;
+            width:100%; height:clamp(280px,40vw,560px); margin-top:clamp(56px,6vw,88px); overflow:hidden;
         }
         .cert-editorial-panorama img,.cert-editorial-panorama video {
             display:block; width:100%; height:100%; min-width:0; object-fit:cover;
@@ -76,7 +76,7 @@
         .cert-editorial-copyright { padding:14px 22px; border-top:1px solid var(--ink); background:var(--paper); color:#555; font:var(--type2-weight) 11px/1.4 var(--type2-family); }
         @media (max-width:760px) {
             .cert-editorial-back-header { width:calc(100% - 32px); height:46px; margin-inline:16px; }
-            .cert-editorial-panorama { height:170px; margin-top:44px; }
+            .cert-editorial-panorama { height:220px; margin-top:44px; }
             .cert-page-container { padding:28px 16px 48px; }
             .cert-page-header { display:block; margin-bottom:32px; }
             .cert-editorial-columns,.cert-editorial-row { grid-template-columns:72px minmax(100px,.8fr) minmax(0,1.8fr); column-gap:10px; }
@@ -84,7 +84,7 @@
             .cert-editorial-copyright { padding-inline:16px; }
         }
         @media (max-width:480px) {
-            .cert-editorial-panorama { height:145px; margin-top:34px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+            .cert-editorial-panorama { height:190px; margin-top:34px; grid-template-columns:repeat(3,minmax(0,1fr)); }
             .cert-editorial-columns,.cert-editorial-row { grid-template-columns:58px minmax(78px,.8fr) minmax(0,1.6fr); column-gap:7px; }
             .cert-editorial-date { font-size:15px; }
             .cert-editorial-institution,.cert-editorial-course { font-size:12px; }
@@ -98,9 +98,9 @@
         <a class="cert-editorial-back" href="index.html"><svg class="cert-editorial-back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>VOLTAR</span></a>
     </header>
     <section class="cert-editorial-panorama" aria-label="Instituições de formação">
+        <img src="assets/thumb-certificacoes-2.png" alt="Registro de formação em design e tecnologia" fetchpriority="high">
+        <img src="assets/thumb-certificacoes-5.png" alt="Registro de formação" loading="lazy">
         <video src="assets/thumb-certificacoes-1.mp4" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>
-        <img src="assets/thumb-certificacoes-2.jpg" alt="Registro de formação em design e tecnologia" fetchpriority="high">
-        <img src="assets/thumb-certificacoes-4.jpeg" alt="Registro de certificação profissional" loading="lazy">
     </section>
     <main class="cert-page-container">
 <header class="cert-page-header">
@@ -609,7 +609,7 @@
                         <p class="cert-description">Publicação do artigo: "A dualidade na era da informação: impacto nos
                             movimentos sociais e os desafios do sensacionalismo digital. Uma análise do movimento LGBTQIA+". <a class="publication-article-link"
                                 href="https://www.even3.com.br/anais/xv-senpex-unibave-integracao-ensino-pesquisa-extensao-e-inovacao-para-o-alcance-dos-objetivos-de-desenvolvimento-sustentavel-ods-466414/966394-a-dualidade-na-era-da-informacao--impacto-nos-movimentos-sociais-e-os-desafios-do-sensacionalismo-digital--uma-a/"
-                                target="_blank">Ver Artigo &#8599;&#65038;</a></p>
+                                target="_blank">Ver Artigo <span class="site-link-arrow" aria-hidden="true"></span></a></p>
                     </div>
                 
                 

@@ -40,8 +40,8 @@
             <h2 class="section-label">MAPA DO SITE</h2>
             <p class="sidebar-heading">Explore<br>o portfólio.</p>
             <ul>
-                <li><a href="certificacoes.html"><span class="sidebar-number" aria-hidden="true">02</span><span>Certificados<small>Cursos e especializações</small></span><span class="sidebar-arrow" aria-hidden="true">&#8599;&#65038;</span></a></li>
-                <li><a href="projetos.html"><span class="sidebar-number" aria-hidden="true">03</span><span>Projetos<small>Design e desenvolvimento</small></span><span class="sidebar-arrow" aria-hidden="true">&#8599;&#65038;</span></a></li>
+                <li><a href="certificacoes.html"><span class="sidebar-number" aria-hidden="true">02</span><span>Certificados<small>Cursos e especializações</small></span><span class="site-link-arrow sidebar-arrow" aria-hidden="true"></span></a></li>
+                <li><a href="projetos.html"><span class="sidebar-number" aria-hidden="true">03</span><span>Projetos<small>Design e desenvolvimento</small></span><span class="site-link-arrow sidebar-arrow" aria-hidden="true"></span></a></li>
             </ul>
         </nav>
     </aside>
@@ -62,7 +62,7 @@
         </div>
     </nav>
 
-<main class="case-container">
+<main class="case-container" data-hide-gallery>
 <div class="case-explorer">
         
         <div class="case-scroll">
@@ -82,7 +82,7 @@
                     </div>
                     <div>
                         <dt>Meu papel</dt>
-                        <dd>Implementação front-end</dd>
+                        <dd>Implementei o front-end do exercício e programei as transições que respondem ao movimento do cursor.</dd>
                     </div>
                     <div>
                         <dt>Ano</dt>
@@ -99,10 +99,10 @@
                 </dl>
                 <div class="project-actions case-header-actions">
                     <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer" target="_blank" rel="noopener noreferrer"
-                        class="action-btn site-button" aria-description="Abre em uma nova aba">Ver código no GitHub <span class="case-external-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        class="action-btn site-button" aria-description="Abre em uma nova aba">Ver código no GitHub <span class="site-link-arrow case-external-arrow" aria-hidden="true"></span>
                     </a>
                     <a href="https://joaoluisdutra.github.io/awwwards-course-creative-developer/" target="_blank" rel="noopener noreferrer"
-                        class="action-btn site-button" aria-description="Abre em uma nova aba">Abrir site <span class="case-external-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        class="action-btn site-button" aria-description="Abre em uma nova aba">Abrir site <span class="site-link-arrow case-external-arrow" aria-hidden="true"></span>
                     </a>
                 </div>
             </header>
@@ -113,19 +113,19 @@
                 <nav class="case-tabs" aria-label="Seções do projeto">
                     <a class="case-tab" id="case-tab-0" href="#case-panel-0">
                         <span class="case-tab-label">Visão geral</span>
-                        <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        <span class="site-link-arrow case-tab-arrow" aria-hidden="true"></span>
                     </a>
                     <a class="case-tab" id="case-tab-1" href="#case-panel-1">
                         <span class="case-tab-label">Contexto e escopo</span>
-                        <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        <span class="site-link-arrow case-tab-arrow" aria-hidden="true"></span>
                     </a>
                     <a class="case-tab" id="case-tab-2" href="#case-panel-2">
                         <span class="case-tab-label">Decisões e processo</span>
-                        <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        <span class="site-link-arrow case-tab-arrow" aria-hidden="true"></span>
                     </a>
                     <a class="case-tab" id="case-tab-3" href="#case-panel-3">
                         <span class="case-tab-label">Entrega</span>
-                        <span class="case-tab-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        <span class="site-link-arrow case-tab-arrow" aria-hidden="true"></span>
                     </a>
                 </nav>
                 <div class="case-mobile-navigation" hidden>
@@ -158,7 +158,7 @@
                         <li>Seções fixadas durante a rolagem para criar sobreposição.</li>
                         <li>Formas geométricas com movimento vertical contínuo.</li>
                     </ul>
-                    <a class="case-section-next" href="#case-panel-1">Continuar: Contexto e escopo <span aria-hidden="true">&#8599;&#65038;</span>
+                    <a class="case-section-next" href="#case-panel-1">Continuar: Contexto e escopo <span class="site-link-arrow" aria-hidden="true"></span>
                     </a>
                 </section>
                 <section class="case-panel" id="case-panel-1" aria-labelledby="case-heading-1">
@@ -171,7 +171,7 @@
                     <p>A formação na Awwwards Academy orientou o desenvolvimento. Minha responsabilidade foi implementar o front-end; apresento o trabalho como exercício educacional sob orientação de Yannick Gregoire.</p>
                     <h3>Desafio de implementação</h3>
                     <p>Relacionar a posição do cursor às proporções do layout e coordenar essa resposta com as transições. O código utiliza um evento mousemove, enquanto o CSS controla a duração e a curva do movimento.</p>
-                    <a class="case-section-next" href="#case-panel-2">Continuar: Decisões e processo <span aria-hidden="true">&#8599;&#65038;</span>
+                    <a class="case-section-next" href="#case-panel-2">Continuar: Decisões e processo <span class="site-link-arrow" aria-hidden="true"></span>
                     </a>
                 </section>
                 <section class="case-panel" id="case-panel-2" aria-labelledby="case-heading-2">
@@ -207,7 +207,7 @@
             window.innerWidth - event.clientX + 'px';
     });
 }</code></pre><p class="case-source">
-                                <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer/blob/81528186a0e29d1c48c2bdb1264752b9f8428440/index.html#L84-L99" target="_blank" rel="noopener noreferrer">Consultar o evento no código-fonte &#8599;&#65038;</a>
+                                <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer/blob/81528186a0e29d1c48c2bdb1264752b9f8428440/index.html#L84-L99" target="_blank" rel="noopener noreferrer">Consultar o evento no código-fonte <span class="site-link-arrow" aria-hidden="true"></span></a>
                             </p>
                         </div>
                     </article>
@@ -248,7 +248,7 @@
     0%   { transform: translateY(-5%); }
     100% { transform: translateY(5%); }
 }</code></pre><p class="case-source">
-                            <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer/blob/81528186a0e29d1c48c2bdb1264752b9f8428440/styles.css#L180-L188" target="_blank" rel="noopener noreferrer">Consultar a animação no CSS &#8599;&#65038;</a>
+                            <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer/blob/81528186a0e29d1c48c2bdb1264752b9f8428440/styles.css#L180-L188" target="_blank" rel="noopener noreferrer">Consultar a animação no CSS <span class="site-link-arrow" aria-hidden="true"></span></a>
                         </p>
                     </div>
                 </article>
@@ -275,12 +275,12 @@
                             </div>
                         </dl>
                         <p class="case-source">
-                            <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer/blob/81528186a0e29d1c48c2bdb1264752b9f8428440/styles.css#L241-L279" target="_blank" rel="noopener noreferrer">Consultar a regra de adaptação &#8599;&#65038;</a>
+                            <a href="https://github.com/joaoluisdutra/awwwards-course-creative-developer/blob/81528186a0e29d1c48c2bdb1264752b9f8428440/styles.css#L241-L279" target="_blank" rel="noopener noreferrer">Consultar a regra de adaptação <span class="site-link-arrow" aria-hidden="true"></span></a>
                         </p>
                     </div>
                 </article>
             </div>
-            <a class="case-section-next" href="#case-panel-3">Continuar: Entrega <span aria-hidden="true">&#8599;&#65038;</span>
+            <a class="case-section-next" href="#case-panel-3">Continuar: Entrega <span class="site-link-arrow" aria-hidden="true"></span>
             </a>
         </section>
         <section class="case-panel" id="case-panel-3" aria-labelledby="case-heading-3">
@@ -297,7 +297,7 @@
 </div>
         <nav class="case-pagination" aria-label="Navegação entre projetos">
     <a href="projeto-petly.html">
-        <span class="case-prev-arrow" aria-hidden="true">&#8599;&#65038;</span>Projeto anterior</a>
+        <span class="site-link-arrow case-prev-arrow" aria-hidden="true"></span>Projeto anterior</a>
         <a href="projetos.html">Todos os projetos</a>
         <a href="projeto-dev-alura-google.html">Próximo projeto <span class="case-next-arrow" aria-hidden="true">
         </span>

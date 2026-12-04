@@ -217,9 +217,11 @@
             letter-spacing: -.085em;
         }
 
-        .entry:hover h2,
-        .entry:focus-visible h2 {
-            font-weight: 800;
+        @media (hover: hover) and (pointer: fine) {
+            .entry:hover h2,
+            .entry:focus-visible h2 {
+                font-weight: 800;
+            }
         }
 
         .entry h2 .glyph {
