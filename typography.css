@@ -26,6 +26,9 @@
   --type5-line-height: .98;
   --type5-letter-spacing: -.075em;
 
+  --tag-font: 500 14px/1.2 var(--type3-family);
+  --copyright-font: var(--type2-weight) 11px/normal var(--type2-family);
+
 }
 
 .type1 {

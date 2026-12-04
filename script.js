@@ -851,16 +851,15 @@ function initializeEditorialProjectPages() {
         });
     const page = document.createElement('div');
     page.className = 'editorial-project';
-    page.innerHTML = `<div class="editorial-project-hero" role="img" aria-label="Placeholder para imagem de ${title.replaceAll('"', '&quot;')}"><span>Imagem do projeto</span></div>
+    page.innerHTML = `<div class="editorial-project-hero" role="img" aria-label="Placeholder para imagem de ${title.replaceAll('"', '&quot;')}"><span class="type3">Imagem do projeto</span></div>
         <section class="editorial-project-info" aria-label="Ficha técnica do projeto">
-            <div class="editorial-project-intro"><h1></h1><p class="editorial-project-year"></p><a class="editorial-project-live" target="_blank" rel="noopener noreferrer">Ver projeto <span class="site-link-arrow" aria-hidden="true"></span></a></div>
-            <div class="editorial-project-detail"><p class="editorial-project-label">Descrição:</p><p class="editorial-project-summary"></p></div>
-            <div class="editorial-project-detail"><p class="editorial-project-label">Habilidades:</p><ul class="editorial-project-services"></ul></div>
-            <div class="editorial-project-detail"><p class="editorial-project-label">Meu papel:</p><p class="editorial-project-role"></p></div>
+            <div class="editorial-project-intro"><h1 class="type4"></h1><p class="editorial-project-year"></p><a class="editorial-project-live type3" target="_blank" rel="noopener noreferrer">Ver projeto <span class="site-link-arrow" aria-hidden="true"></span></a></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label type3">Descrição:</p><p class="editorial-project-summary type2"></p></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label type3">Habilidades:</p><ul class="editorial-project-services"></ul></div>
+            <div class="editorial-project-detail"><p class="editorial-project-label type3">Meu papel:</p><p class="editorial-project-role type2"></p></div>
         </section>
-        <details class="editorial-project-gallery-disclosure"><summary><span class="editorial-project-gallery-label"></span><span class="editorial-project-gallery-count"></span><span class="editorial-project-gallery-icon" aria-hidden="true">+</span></summary><section class="editorial-project-gallery" aria-label="Imagens do projeto"></section></details>
-        <footer class="editorial-project-more">
-            <div class="editorial-project-more-inner"><p>Mais projetos</p><div class="editorial-project-related"></div></div>
+        <details class="editorial-project-gallery-disclosure"><summary><span class="editorial-project-gallery-label type2"></span><span class="editorial-project-gallery-count type3"></span><span class="editorial-project-gallery-icon" aria-hidden="true"></span></summary><section class="editorial-project-gallery" aria-label="Imagens do projeto"></section></details>
+        <footer class="editorial-project-footer">
             <p class="editorial-project-copyright">© 2026 João Luís Dutra</p>
         </footer>`;
     page.querySelector('.editorial-project-info h1').textContent = title;
@@ -915,7 +914,7 @@ function initializeEditorialProjectPages() {
     }
     const presentationLink = main.querySelector('.case-presentation-link');
     if (presentationLink) {
-        presentationLink.classList.add('editorial-project-live');
+        presentationLink.classList.add('editorial-project-live', 'type3');
         page.querySelector('.editorial-project-intro').append(presentationLink);
     }
     const servicesList = page.querySelector('.editorial-project-services');
@@ -935,6 +934,7 @@ function initializeEditorialProjectPages() {
                 const figure = document.createElement('figure');
                 const img = document.createElement('img');
                 const caption = document.createElement('figcaption');
+                caption.className = 'type2';
                 img.src = source.getAttribute('src') || source.dataset.src;
                 img.alt = source.alt;
                 img.loading = 'lazy';
@@ -947,20 +947,12 @@ function initializeEditorialProjectPages() {
     } else {
         galleryDisclosure.remove();
     }
-    const related = page.querySelector('.editorial-project-related');
-    const relatedProjects = projectOrder.slice(currentIndex + 1, currentIndex + 4);
-    (relatedProjects.length ? relatedProjects : projectOrder.slice(0, 3)).forEach(([url, name, thumb]) => {
-        const link = document.createElement('a'); link.href = url;
-        const img = document.createElement('img'); img.src = thumb; img.alt = ''; img.loading = 'lazy';
-        const caption = document.createElement('span'); caption.textContent = name;
-        link.append(img, caption); related.append(link);
-    });
     const backLink = main.querySelector('.mobile-back-link');
     main.replaceChildren(page);
     backLink?.remove();
     const backHeader = document.createElement('header');
     backHeader.className = 'editorial-project-back-header';
-    backHeader.innerHTML = '<a class="editorial-project-back" href="projetos.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>VOLTAR</span></a>';
+    backHeader.innerHTML = '<a class="editorial-project-back type3" href="projetos.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>VOLTAR</span></a>';
     body.prepend(backHeader);
     body.querySelectorAll('.contact-footer').forEach(footer => footer.remove());
     main.dataset.editorialReady = 'true';

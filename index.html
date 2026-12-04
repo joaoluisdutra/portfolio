@@ -28,7 +28,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="typography.css">
+    <link rel="stylesheet" href="typography.css?v=project-typography-20261204">
     <style>
         :root {
             color-scheme: light;
@@ -251,7 +251,7 @@
             border-radius: 999px;
             background: var(--ink);
             color: var(--panel);
-            font: 500 14px/1.2 'Manrope', Arial, sans-serif;
+            font: var(--tag-font);
             opacity: 0;
             transform: translateY(5px);
             pointer-events: none;
@@ -461,7 +461,7 @@
         .copyright {
             margin: 0 8px 8px;
             padding: 12px clamp(24px, 2.4vw, 40px);
-            font-size: 11px;
+            font: var(--copyright-font);
             color: #555;
         }
 
