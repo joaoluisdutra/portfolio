@@ -1,5 +1,4 @@
 (() => {
-    const key = 'portfolio-background-theme';
     const options = [
         { color: '#F0EEE9', label: 'Pantone Cloud Dancer (2026)' },
         { color: '#85CED1', label: 'Pantone Aqua Splash (2027)' },
@@ -60,19 +59,8 @@
         root.dataset.backgroundTheme = color;
     };
 
-    let selected = options[0].color;
-    try {
-        const saved = localStorage.getItem(key);
-        if (saved && options.some(option => option.color.toLowerCase() === saved.toLowerCase())) {
-            selected = saved.toUpperCase() === '#F7F7F3' ? options[0].color : saved;
-        }
-        if (saved && !options.some(option => option.color.toLowerCase() === saved.toLowerCase())) {
-            localStorage.setItem(key, selected);
-        } else if (saved?.toUpperCase() === '#F7F7F3') {
-            localStorage.setItem(key, selected);
-        }
-    } catch (_) {}
-    apply(selected);
+    const defaultColor = options[0].color;
+    apply(defaultColor);
 
     const isIndex = /(?:^|\/)index\.html$/i.test(location.pathname) || /\/$/.test(location.pathname);
     if (!isIndex) return;
@@ -112,14 +100,12 @@
         swatch.style.setProperty('--swatch-color', color);
         swatch.setAttribute('aria-label', label);
         swatch.title = label;
-        swatch.setAttribute('aria-pressed', String(color === selected));
+        swatch.setAttribute('aria-pressed', String(color === defaultColor));
         swatch.addEventListener('click', () => {
-            selected = color;
             apply(color);
             rail.querySelectorAll('.background-theme-swatch').forEach(button => {
                 button.setAttribute('aria-pressed', String(button.style.getPropertyValue('--swatch-color').toLowerCase() === color.toLowerCase()));
             });
-            try { localStorage.setItem(key, color); } catch (_) {}
         });
         rail.append(swatch);
     });

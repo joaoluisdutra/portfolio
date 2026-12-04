@@ -804,6 +804,24 @@ const initializeProjectFilters = () => {
     }
 };
 
+const projectOrder = [
+    ['projeto-digita-comigo.html', 'Digita Comigo', 'assets/screenshort-digita-comigo-index.png'],
+    ['projeto-dropit.html', 'Dropit', 'assets/thumbs/014.png'],
+    ['projeto-tiny-bites.html', 'Tiny Bites', 'assets/thumbs/013.png'],
+    ['projeto-404-not-found.html', 'Página 404 not found', 'assets/galeria-completa-404-1.png'],
+    ['projeto-petly.html', 'Petly', 'assets/thumbs/012.png'],
+    ['projeto-awwwards-yannick-course.html', 'Yannick Course', 'assets/thumbs/011.png'],
+    ['projeto-dev-alura-google.html', 'Alura + Google', 'assets/thumbs/010.png'],
+    ['projeto-imersao-front-end-alura.html', 'Imersão Front-End', 'assets/thumbs/009.png'],
+    ['projeto-slider-adidas.html', 'Slider Adidas', 'assets/thumbs/008.png'],
+    ['projeto-app-ampara.html', 'Ampara', 'assets/thumbs/007.png'],
+    ['projeto-product-page.html', 'Product Page', 'assets/thumbs/006.png'],
+    ['projeto-jornada-design-ebac.html', 'Jornada de Design', 'assets/thumbs/005.png'],
+    ['projeto-ferdicakes.html', 'FerdiCakes', 'assets/thumbs/004.png'],
+    ['projeto-tribute-page.html', 'Tribute Page', 'assets/thumbs/003.png'],
+    ['projeto-social-media-content.html', 'Social Media Content', 'assets/thumbs/002.png'],
+];
+
 function initializeEditorialProjectPages() {
     const body = document.body;
     const main = body?.querySelector('.case-container');
@@ -813,22 +831,6 @@ function initializeEditorialProjectPages() {
     if (!sourceHeader) return;
     const title = sourceHeader.querySelector('h1')?.textContent.trim() || document.title;
     const summary = sourceHeader.querySelector('.case-summary')?.textContent.trim() || '';
-    const projectOrder = [
-        ['projeto-digita-comigo.html', 'Digita Comigo', 'assets/screenshort-digita-comigo-index.png'],
-        ['projeto-dropit.html', 'Dropit', 'assets/thumbs/014.png'],
-        ['projeto-tiny-bites.html', 'Tiny Bites', 'assets/thumbs/013.png'],
-        ['projeto-petly.html', 'Petly', 'assets/thumbs/012.png'],
-        ['projeto-awwwards-yannick-course.html', 'Yannick Course', 'assets/thumbs/011.png'],
-        ['projeto-dev-alura-google.html', 'Alura + Google', 'assets/thumbs/010.png'],
-        ['projeto-imersao-front-end-alura.html', 'Imersão Front-End', 'assets/thumbs/009.png'],
-        ['projeto-slider-adidas.html', 'Slider Adidas', 'assets/thumbs/008.png'],
-        ['projeto-app-ampara.html', 'Ampara', 'assets/thumbs/007.png'],
-        ['projeto-product-page.html', 'Product Page', 'assets/thumbs/006.png'],
-        ['projeto-jornada-design-ebac.html', 'Jornada de Design', 'assets/thumbs/005.png'],
-        ['projeto-ferdicakes.html', 'FerdiCakes', 'assets/thumbs/004.png'],
-        ['projeto-tribute-page.html', 'Tribute Page', 'assets/thumbs/003.png'],
-        ['projeto-social-media-content.html', 'Social Media Content', 'assets/thumbs/002.png'],
-    ];
     const currentFile = location.pathname.split('/').pop();
     const currentIndex = projectOrder.findIndex(([url]) => url === currentFile);
     const factRows = [...(sourceHeader.querySelectorAll('.case-header-facts > div'))];
@@ -905,8 +907,12 @@ function initializeEditorialProjectPages() {
         video.play().catch(() => {});
     }
     const liveButton = page.querySelector('.editorial-project-live');
-    if (liveLink && !main.hasAttribute('data-hide-project-link')) liveButton.href = liveLink.href;
-    else liveButton.hidden = true;
+    if (liveLink && !main.hasAttribute('data-hide-project-link')) {
+        liveButton.href = liveLink.href;
+        if (liveLink.dataset.editorialLabel) liveButton.firstChild.textContent = `${liveLink.dataset.editorialLabel} `;
+    } else {
+        liveButton.hidden = true;
+    }
     const presentationLink = main.querySelector('.case-presentation-link');
     if (presentationLink) {
         presentationLink.classList.add('editorial-project-live');
@@ -942,13 +948,8 @@ function initializeEditorialProjectPages() {
         galleryDisclosure.remove();
     }
     const related = page.querySelector('.editorial-project-related');
-    projectOrder.slice(currentIndex + 1, currentIndex + 4).forEach(([url, name, thumb]) => {
-        const link = document.createElement('a'); link.href = url;
-        const img = document.createElement('img'); img.src = thumb; img.alt = ''; img.loading = 'lazy';
-        const caption = document.createElement('span'); caption.textContent = name;
-        link.append(img, caption); related.append(link);
-    });
-    if (!related.children.length) projectOrder.slice(0, 3).forEach(([url, name, thumb]) => {
+    const relatedProjects = projectOrder.slice(currentIndex + 1, currentIndex + 4);
+    (relatedProjects.length ? relatedProjects : projectOrder.slice(0, 3)).forEach(([url, name, thumb]) => {
         const link = document.createElement('a'); link.href = url;
         const img = document.createElement('img'); img.src = thumb; img.alt = ''; img.loading = 'lazy';
         const caption = document.createElement('span'); caption.textContent = name;
@@ -1071,11 +1072,13 @@ if (skillIcons.length > 0) {
             showcase.append(imageFigure);
         } else {
             const projectNumber = caseHeader?.querySelector('.case-eyebrow')?.textContent.match(/Projeto\s+(\d{3})/i)?.[1];
-            if (projectNumber) {
+            const currentFile = location.pathname.split('/').pop();
+            const projectThumbnail = projectOrder.find(([url]) => url === currentFile)?.[2];
+            if (projectNumber && projectThumbnail) {
                 const imageFigure = document.createElement('figure');
                 imageFigure.className = 'case-showcase-demo';
                 const image = document.createElement('img');
-                image.src = `assets/thumbs/${projectNumber}.png`;
+                image.src = projectThumbnail;
                 image.alt = `Imagem de cabeçalho do projeto ${projectNumber}`;
                 image.loading = 'eager';
                 imageFigure.append(image);
@@ -1605,7 +1608,7 @@ function initializeProjectEditorialIndex() {
 
     cards.forEach((card, index) => {
         const number = card.querySelector('.project-number');
-        if (number) number.textContent = String(cards.length + 1 - index).padStart(3, '0');
+        if (number) number.textContent = String(cards.length - index).padStart(3, '0');
         const title = card.querySelector('.project-title');
         if (!title) return;
         if (!title.dataset.lettersWrapped) {
