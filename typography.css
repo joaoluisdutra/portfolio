@@ -70,4 +70,4 @@
 }
 
 
-p:not(.type1):not(.type3):not(.type4):not(.type5):not(.case-panel-step):not(.case-eyebrow) { font-family: var(--type2-family); }
+p:not(.type1):not(.type3):not(.type4):not(.type5):not(.case-panel-step):not(.case-eyebrow):not(.intro-quote) { font-family: var(--type2-family); }
