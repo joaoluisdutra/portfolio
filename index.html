@@ -5,32 +5,41 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F0EEE9">
-    <meta name="description" content="Portfólio de João Luís Dutra, designer de interfaces e desenvolvedor front-end. Explore projetos de UI/UX design, desenvolvimento web e design gráfico.">
+    <meta name="description" content="Oi, eu sou o João, João Luís, mas só João. Sou graduando em Sistemas de Informação pela Unibave, atualmente estou no sétimo semestre, venho estudando a área de Front-End Development, Web Design, UI Design, UX Design, Graphic Design e Fotografia de forma complementar.">
     <link rel="canonical" href="https://joaoluisdutra.github.io/portfolio/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="João Luís Dutra | Portfólio de UI/UX e Front-End">
-    <meta property="og:description" content="Portfólio de João Luís Dutra, designer de interfaces e desenvolvedor front-end. Explore projetos de UI/UX design, desenvolvimento web e design gráfico.">
+    <meta property="og:title" content="Portfólio Digital: só João.">
+    <meta property="og:description" content="Oi, eu sou o João, João Luís, mas só João. Sou graduando em Sistemas de Informação pela Unibave, atualmente estou no sétimo semestre, venho estudando a área de Front-End Development, Web Design, UI Design, UX Design, Graphic Design e Fotografia de forma complementar.">
     <meta property="og:url" content="https://joaoluisdutra.github.io/portfolio/">
-    <meta property="og:image" content="https://joaoluisdutra.github.io/portfolio/assets/link-share.png">
+    <meta property="og:image" content="https://joaoluisdutra.github.io/portfolio/assets/thumb-share.png">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1366">
-    <meta property="og:image:height" content="1378">
+    <meta property="og:image:width" content="1365">
+    <meta property="og:image:height" content="767">
+    <meta name="twitter:card" content="summary_large_image">
     <script>
         (() => {
+            const introSeenKey = 'portfolio-index-intro-seen';
+            const navigation = performance.getEntriesByType?.('navigation')?.[0];
+            const portfolioUrl = new URL(document.querySelector('link[rel="canonical"]').href);
+            const referrer = document.referrer ? new URL(document.referrer) : null;
+            const fromPortfolio = referrer?.origin === location.origin &&
+                (referrer.pathname.startsWith(portfolioUrl.pathname) || location.protocol === 'file:');
+            let skipIntro = fromPortfolio || navigation?.type === 'reload' || navigation?.type === 'back_forward';
+
             try {
-                const introSeenKey = 'portfolio-index-intro-seen';
-                if (sessionStorage.getItem(introSeenKey) === 'true') {
-                    document.documentElement.classList.add('skip-intro');
-                } else {
-                    sessionStorage.setItem(introSeenKey, 'true');
-                }
-            } catch {
-                const navigation = performance.getEntriesByType?.('navigation')?.[0];
-                if (navigation?.type === 'reload') document.documentElement.classList.add('skip-intro');
-            }
+                skipIntro ||= localStorage.getItem(introSeenKey) === 'true';
+                localStorage.setItem(introSeenKey, 'true');
+            } catch {}
+
+            try {
+                skipIntro ||= sessionStorage.getItem(introSeenKey) === 'true';
+                sessionStorage.setItem(introSeenKey, 'true');
+            } catch {}
+
+            if (skipIntro) document.documentElement.classList.add('skip-intro');
         })();
     </script>
-    <title>João Luís Dutra | Portfólio de UI/UX e Front-End</title>
+    <title>Portfólio Digital: só João.</title>
     <link rel="icon" type="image/png" href="assets/icon-aba-navegador.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -994,6 +1003,7 @@
             };
             introTimer = window.setTimeout(dismissIntro, 9500);
             document.addEventListener('click', dismissIntro, { once: true });
+            window.addEventListener('pagehide', dismissIntro, { once: true });
         })();
     </script>
     <script src="background-theme.js"></script>
