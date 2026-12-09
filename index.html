@@ -16,27 +16,36 @@
     <meta property="og:image:width" content="1365">
     <meta property="og:image:height" content="767">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portfólio Digital: só João.">
+    <meta name="twitter:description" content="Oi, eu sou o João, João Luís, mas só João. Sou graduando em Sistemas de Informação pela Unibave, atualmente estou no sétimo semestre, venho estudando a área de Front-End Development, Web Design, UI Design, UX Design, Graphic Design e Fotografia de forma complementar.">
+    <meta name="twitter:image" content="https://joaoluisdutra.github.io/portfolio/assets/thumb-share.png">
     <script>
         (() => {
-            const introSeenKey = 'portfolio-index-intro-seen';
+            const introSeenKey = 'portfolio-don-norman-intro-shown';
             const navigation = performance.getEntriesByType?.('navigation')?.[0];
             const portfolioUrl = new URL(document.querySelector('link[rel="canonical"]').href);
             const referrer = document.referrer ? new URL(document.referrer) : null;
             const fromPortfolio = referrer?.origin === location.origin &&
                 (referrer.pathname.startsWith(portfolioUrl.pathname) || location.protocol === 'file:');
-            let skipIntro = fromPortfolio || navigation?.type === 'reload' || navigation?.type === 'back_forward';
+            let skipIntro = fromPortfolio || navigation?.type === 'back_forward';
 
             try {
                 skipIntro ||= localStorage.getItem(introSeenKey) === 'true';
-                localStorage.setItem(introSeenKey, 'true');
             } catch {}
 
             try {
                 skipIntro ||= sessionStorage.getItem(introSeenKey) === 'true';
-                sessionStorage.setItem(introSeenKey, 'true');
             } catch {}
 
-            if (skipIntro) document.documentElement.classList.add('skip-intro');
+            if (skipIntro) {
+                document.documentElement.classList.add('skip-intro');
+                return;
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                try { localStorage.setItem(introSeenKey, 'true'); } catch {}
+                try { sessionStorage.setItem(introSeenKey, 'true'); } catch {}
+            }, { once: true });
         })();
     </script>
     <title>Portfólio Digital: só João.</title>
