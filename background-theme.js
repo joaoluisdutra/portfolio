@@ -60,7 +60,35 @@
     };
 
     const defaultColor = options[0].color;
-    apply(defaultColor);
+    const storageKey = 'portfolio-background-theme';
+    const readColor = () => {
+        try {
+            const savedColor = localStorage.getItem(storageKey);
+            return options.find(option => option.color === savedColor)?.color ?? defaultColor;
+        } catch {
+            return defaultColor;
+        }
+    };
+
+    let activeColor = readColor();
+    apply(activeColor);
+
+    const swatches = new Map();
+    const setColor = color => {
+        if (color === activeColor) return;
+
+        swatches.get(activeColor)?.setAttribute('aria-pressed', 'false');
+        activeColor = color;
+        apply(color);
+        swatches.get(activeColor)?.setAttribute('aria-pressed', 'true');
+    };
+
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) setColor(readColor());
+    });
+    window.addEventListener('storage', event => {
+        if (event.key === storageKey || event.key === null) setColor(readColor());
+    });
 
     const isIndex = /(?:^|\/)index\.html$/i.test(location.pathname) || /\/$/.test(location.pathname);
     if (!isIndex) return;
@@ -100,13 +128,14 @@
         swatch.style.setProperty('--swatch-color', color);
         swatch.setAttribute('aria-label', label);
         swatch.title = label;
-        swatch.setAttribute('aria-pressed', String(color === defaultColor));
+        swatch.setAttribute('aria-pressed', String(color === activeColor));
         swatch.addEventListener('click', () => {
-            apply(color);
-            rail.querySelectorAll('.background-theme-swatch').forEach(button => {
-                button.setAttribute('aria-pressed', String(button.style.getPropertyValue('--swatch-color').toLowerCase() === color.toLowerCase()));
-            });
+            setColor(color);
+            try {
+                localStorage.setItem(storageKey, color);
+            } catch {}
         });
+        swatches.set(color, swatch);
         rail.append(swatch);
     });
 
