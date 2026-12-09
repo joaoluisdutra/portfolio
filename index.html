@@ -21,17 +21,13 @@
     <meta name="twitter:image" content="https://joaoluisdutra.github.io/portfolio/assets/thumb-share.png">
     <script>
         (() => {
-            const introSeenKey = 'portfolio-don-norman-intro-shown';
+            const introSeenKey = 'portfolio-intro-shown-in-tab';
             const navigation = performance.getEntriesByType?.('navigation')?.[0];
             const portfolioUrl = new URL(document.querySelector('link[rel="canonical"]').href);
             const referrer = document.referrer ? new URL(document.referrer) : null;
             const fromPortfolio = referrer?.origin === location.origin &&
                 (referrer.pathname.startsWith(portfolioUrl.pathname) || location.protocol === 'file:');
             let skipIntro = fromPortfolio || navigation?.type === 'back_forward';
-
-            try {
-                skipIntro ||= localStorage.getItem(introSeenKey) === 'true';
-            } catch {}
 
             try {
                 skipIntro ||= sessionStorage.getItem(introSeenKey) === 'true';
@@ -43,7 +39,6 @@
             }
 
             window.addEventListener('DOMContentLoaded', () => {
-                try { localStorage.setItem(introSeenKey, 'true'); } catch {}
                 try { sessionStorage.setItem(introSeenKey, 'true'); } catch {}
             }, { once: true });
         })();
